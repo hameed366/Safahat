@@ -1626,12 +1626,12 @@ function drawA(c,a,W,H){
           c.beginPath();c.moveTo(x0,cy);c.lineTo(x1,cy);c.moveTo(cx,y1);c.lineTo(cx,y0);c.stroke();head(x1,cy,0);head(x0,cy,Math.PI);head(cx,y0,-Math.PI/2);head(cx,y1,Math.PI/2);
           c.lineWidth=Math.max(1,a.w*W*.6);const tk=Math.max(3,st*.18);c.beginPath();for(let k=1;st>=2&&cx+k*st<x1-st*.6;k++){c.moveTo(cx+k*st,cy-tk);c.lineTo(cx+k*st,cy+tk);c.moveTo(cx-k*st,cy-tk);c.lineTo(cx-k*st,cy+tk);}
           for(let k=1;st>=2&&cy+k*st<y1-st*.6;k++){c.moveTo(cx-tk,cy+k*st);c.lineTo(cx+tk,cy+k*st);c.moveTo(cx-tk,cy-k*st);c.lineTo(cx+tk,cy-k*st);}c.stroke();
-          const en=a.nums==='en',num=v=>en?String(v):ar(Math.abs(v)),lab=v=>(v<0?'-':'')+num(Math.abs(v));
+          const en=a.nums==='en',lab=v=>signNum(v,en,x=>en?String(x):ar(x));
           const sf=Math.max(8,st*.36);c.font=`500 ${sf}px ${FONT}`;c.fillStyle=a.color;c.direction='ltr';c.textAlign='center';c.textBaseline='top';
           const every=st<sf*1.6?2:1;
-          for(let k=1;st>=2&&cx+k*st<x1-st*.6;k++){if(k%every)continue;c.fillText(lab(k),cx+k*st,cy+tk+sf*.15);c.fillText(lab(-k),cx-k*st,cy+tk+sf*.15);}
+          for(let k=1;st>=2&&cx+k*st<x1-st*.6;k++){if(k%every)continue;c.fillText(lab(k),cx+k*st,cy+tk+sf*.4);c.fillText(lab(-k),cx-k*st,cy+tk+sf*.4);}
           c.textAlign=en?'right':'left';c.textBaseline='middle';
-          for(let k=1;st>=2&&cy+k*st<y1-st*.6;k++){if(k%every)continue;const xx=en?cx-tk-sf*.25:cx+tk+sf*.25;c.fillText(lab(k),xx,cy-k*st);c.fillText(lab(-k),xx,cy+k*st);}
+          for(let k=1;st>=2&&cy+k*st<y1-st*.6;k++){if(k%every)continue;const xx=en?cx-tk-sf*.5:cx+tk+sf*.5;c.fillText(lab(k),xx,cy-k*st);c.fillText(lab(-k),xx,cy+k*st);}
           c.font=`600 ${fs*1.1}px ${en?'"Times New Roman",serif':FONT}`;if(en)c.font=`italic 600 ${fs*1.15}px "Times New Roman",serif`;
           c.textBaseline='middle';c.textAlign='center';c.direction=en?'ltr':'rtl';c.fillText(en?'x':'س',x1-fs*.4,cy-fs*1.2);c.fillText(en?'y':'ص',cx+(en?-1:1)*fs*1.1,y0+fs*.5);c.fillText(en?'O':'و',cx+(en?-1:1)*fs*.8,cy+fs*.9);}
         else{const cy=y0+h/2,g=nlGet(a),n=g.n,pad=Math.max(10,w*.04),st=(w-pad*2)/n,en=a.nums==='en';
@@ -1640,7 +1640,7 @@ function drawA(c,a,W,H){
           c.lineWidth=Math.max(1,a.w*W*.6);const tk=Math.max(4,Math.min(st*.18,fs*.55));
           if(g.sub){c.beginPath();for(let k=0;k<n;k++)for(let q=1;q<=g.sub;q++){const x=x0+pad+(k+q/(g.sub+1))*st;c.moveTo(x,cy-tk*.55);c.lineTo(x,cy+tk*.55);}c.stroke();}
           c.beginPath();for(let k=0;k<=n;k++){const x=x0+pad+k*st;c.moveTo(x,cy-tk);c.lineTo(x,cy+tk);}c.stroke();
-          if(g.lbl!=='none'){c.textBaseline='top';c.textAlign='center';c.direction='ltr';const lab=k=>{const v=g.n0+k*g.ns;return (v<-1e-9?'-':'')+nlFmt(v,en);};
+          if(g.lbl!=='none'){c.textBaseline='top';c.textAlign='center';c.direction='ltr';const lab=k=>signNum(g.n0+k*g.ns,en,x=>nlFmt(x,en));
             let wide=0;for(let k=0;k<=n;k+=Math.max(1,Math.floor(n/12)))wide=Math.max(wide,c.measureText(lab(k)).width);const every=Math.max(1,Math.ceil(wide*1.3/st));
             for(let k=0;k<=n;k++){if(g.lbl==='ends'&&k!==0&&k!==n)continue;if(g.lbl==='all'&&k%every&&k!==n)continue;if(g.lbl==='all'&&k!==n&&n-k<every&&n%every)continue;c.fillText(lab(k),x0+pad+k*st,cy+tk+fs*.3);}}}}
       break;}
@@ -3404,10 +3404,14 @@ const TAP_EDIT=['rect','ellipse','line','arrow','darrow','tri','rtri','sector','
 // number line: start, end, step (defaults −٥ … ٥ by ١), minor ticks between, which numbers to write
 function nlGet(a){let n0=a.n0!=null?+a.n0:-5,n1=a.n1!=null?+a.n1:5,ns=a.ns>0?+a.ns:1;if(!(n1>n0)){n0=-5;n1=5;ns=1;}
   const n=Math.max(1,Math.min(200,Math.round((n1-n0)/ns)));return {n0,n1,ns,n,sub:Math.max(0,Math.min(9,a.sub|0)),lbl:a.lbl||'all'};}
-const nlNum=v=>{const x=parseFloat(String(v).trim().replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.').replace(/[−–]/g,'-'));return isFinite(x)?x:null;};
+const nlNum=v=>{let t=String(v).trim().replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.').replace(/[−–]/g,'-').replace(/\s+/g,'');
+  if(/^[0-9.]+-$/.test(t))t='-'+t.slice(0,-1);// Kuwaiti style ٣− is minus three
+  const x=/^-?[0-9]*\.?[0-9]+$/.test(t)?parseFloat(t):NaN;return isFinite(x)?x:null;};
+// a signed number for labels: Arabic digits put the minus on the right (٣−) as in the Kuwaiti textbooks, Latin keeps -3
+function signNum(v,en,fmt){const neg=v<-1e-9,t=fmt(Math.abs(v));return neg?(en?'-'+t:t+'\u2212'):t;}
 function nlFmt(v,en){const t=String(+Math.abs(v).toFixed(6));return en?t:ar(t).replace('.','٫');}
 const NL_SUB=[['0','بدون'],['1','نصفان'],['3','أرباع'],['4','أخماس'],['9','أعشار']],NL_LBL=[['all','كل الأرقام'],['ends','الطرفان فقط'],['none','بدون أرقام']];
-function nlFields(g,pre){const v=x=>nlFmt(x,false).replace(/^/,x<0?'-':'');
+function nlFields(g,pre){const v=x=>signNum(x,false,y=>nlFmt(y,false));
   return `<div class="erow nlrow"><label>البداية<input type="text" inputmode="decimal" dir="ltr" id="${pre}0" value="${v(g.n0)}"></label><label>النهاية<input type="text" inputmode="decimal" dir="ltr" id="${pre}1" value="${v(g.n1)}"></label><label>الخطوة<input type="text" inputmode="decimal" dir="ltr" id="${pre}s" value="${v(g.ns)}"></label></div>
     <small class="nlerr" id="${pre}E" style="display:none"></small>
     <div class="pgroup"><span class="plabel">تقسيمات بين كل رقمين</span><div class="seg">${NL_SUB.map(([x,l])=>`<button type="button" data-${pre}sub="${x}" class="${String(g.sub)===x?'on':''}">${l}</button>`).join('')}</div></div>

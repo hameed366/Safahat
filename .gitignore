@@ -9,3 +9,4 @@ ios/
 .DS_Store
 
 tessdata/
+tests/site/
