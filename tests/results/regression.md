@@ -1,6 +1,6 @@
-# Regression results (2026-12-13 03:47 UTC)
+# Regression results (2026-12-13 04:26 UTC)
 
-PASS: 35 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
+PASS: 38 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 
 | # | Group | Check | Status | Detail |
 |---|---|---|---|---|
@@ -30,12 +30,15 @@ PASS: 35 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 | 24 | i18n | English: user guide fully in English | PASS | 0 sections with Arabic; first: Getting started and the library |
 | 25 | i18n | English: no Arabic left in main screens and sheets | PASS | {} |
 | 26 | security | saved GitHub token is never written back into the page | PASS | •••• fXYZ — اتركه فارغاً للإبقاء على الرمز المحفوظ |
-| 27 | security | backup file does not contain the GitHub token or the API key | PASS | 128768 bytes, 8 entries, token inside: False, key inside: False |
+| 27 | security | backup file does not contain the GitHub token or the API key | PASS | 128767 bytes, 8 entries, token inside: False, key inside: False |
 | 28 | security | saved PDF does not contain the GitHub token or the API key | PASS | [False, False] |
 | 29 | ocr | offline OCR reads digits and math symbols (numbers, %, /, =, -, decimals) | PASS | digits+symbols match 1.000; direction marks left: False |
 | 30 | geometry | angle-measure labels sit inside the angle and never touch either arm (10°–170°, any turn) | PASS | 270 cases, 0 touching  |
 | 31 | equation | every symbol-palette button gives an equation that lays out (both directions), none lost | PASS | 368 buttons; failing: 0 [] |
 | 32 | equation | empty slots show a box in the preview only, never on the page | PASS | ink with box 375, without 302; empty root on the page 53.9 px wide (filled 73.2) |
 | 33 | equation | Arabic equation: negative number written ٣− (minus on the right), exponent left of the base | PASS | ink height left half 27, right half 4 (digit left, minus right) |
-| 34 | core | no JavaScript errors on the main page | PASS |  |
-| 35 | core | no outside requests (offline) | PASS |  |
+| 34 | brand | app ids, names, storage keys and databases unchanged from build 22 | PASS | appId com.hameedalajja.safahat; storage keys kept 47/47; databases ['safahat-fonts', 'safahat-lib', 'safahat-library']; lost [] |
+| 35 | brand | icon and splash files: right sizes, opaque where stores require it, transparent layers where needed | PASS | 10 files + 5 themed-icon layers + 4 manifest icons; problems: [] |
+| 36 | brand | new identity in the app: navy chrome, gold save button, brand icon, opening screen (light and dark) | PASS | ["#0a1640", "#d9a441", "url(\"data:image/png;base64,iVB", "rgb(217, 164, 65)", "#0a1640"] |
+| 37 | core | no JavaScript errors on the main page | PASS |  |
+| 38 | core | no outside requests (offline) | PASS |  |

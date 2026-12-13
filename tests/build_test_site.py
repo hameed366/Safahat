@@ -35,8 +35,12 @@ def main():
     page = head + transform(src, app_html) + '\n' + tail
     if '--check' in sys.argv:
         print('baseline build identical to app/index.html:', page == app_html); return
+    # what scripts/build-www.mjs --web now puts in the head, and the web/ icons it copies (app/ holds the last published build)
+    page = page.replace('<meta name="theme-color" content="#0f1b1e">', '<meta name="theme-color" content="#0a1640">', 1)
+    page = page.replace('<link rel="icon" type="image/png" href="icon-192.png">', '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">', 1)
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(APP, OUT)
+    for f in os.listdir(os.path.join(ROOT, 'web')): shutil.copyfile(os.path.join(ROOT, 'web', f), os.path.join(OUT, f))
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(page)
     open(os.path.join(OUT, 'index-qa.html'), 'w', encoding='utf8').write(hook(page))
     print('test site:', OUT)

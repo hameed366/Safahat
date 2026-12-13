@@ -40,7 +40,7 @@ jobs:
         run: npx cap add android
 
       - name: App icon and splash
-        run: npx @capacitor/assets generate --android --iconBackgroundColor "#0f8a74" --iconBackgroundColorDark "#0f8a74" --splashBackgroundColor "#0f1b1e" --splashBackgroundColorDark "#0f1b1e"
+        run: npx @capacitor/assets generate --android --iconBackgroundColor "#0a1640" --iconBackgroundColorDark "#050b24" --splashBackgroundColor "#0a1640" --splashBackgroundColorDark "#050b24"
 
       - name: Permissions and "Open with"
         run: npm run patch:android

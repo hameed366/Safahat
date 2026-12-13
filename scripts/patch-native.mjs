@@ -369,6 +369,20 @@ public class SafahatInkPlugin extends Plugin {
 `);
   }
   // Arabic app name
+  // themed (monochrome) launcher icon for Android 13+: the layer comes from the brand kit; @capacitor/assets makes the rest
+  const res = path.join(root, 'android/app/src/main/res'), mono = path.join(root, 'brand/android/res');
+  if (fs.existsSync(mono)) {
+    for (const d of fs.readdirSync(mono)) {
+      const src = path.join(mono, d, 'ic_launcher_monochrome.png'); if (!fs.existsSync(src)) continue;
+      fs.mkdirSync(path.join(res, d), { recursive: true }); fs.copyFileSync(src, path.join(res, d, 'ic_launcher_monochrome.png'));
+    }
+    for (const n of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
+      const x = path.join(res, 'mipmap-anydpi-v26', n); if (!fs.existsSync(x)) continue;
+      let t = fs.readFileSync(x, 'utf8');
+      if (!t.includes('<monochrome')) { t = t.replace('</adaptive-icon>', '    <monochrome android:drawable="@mipmap/ic_launcher_monochrome"/>\n</adaptive-icon>'); fs.writeFileSync(x, t); }
+    }
+    console.log('patch-native: themed launcher icon layer added');
+  }
   const strings = path.join(root, 'android/app/src/main/res/values/strings.xml');
   if (fs.existsSync(strings)) {
     let s = fs.readFileSync(strings, 'utf8');

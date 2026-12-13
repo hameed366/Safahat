@@ -1,7 +1,7 @@
 {
- "when": "2026-12-13T03:47:17Z",
+ "when": "2026-12-13T04:26:09Z",
  "counts": {
-  "PASS": 35,
+  "PASS": 38,
   "FAIL": 0,
   "UNTESTED": 0,
   "BLOCKED": 0
@@ -167,7 +167,7 @@
    "group": "security",
    "name": "backup file does not contain the GitHub token or the API key",
    "status": "PASS",
-   "detail": "128768 bytes, 8 entries, token inside: False, key inside: False"
+   "detail": "128767 bytes, 8 entries, token inside: False, key inside: False"
   },
   {
    "group": "security",
@@ -204,6 +204,24 @@
    "name": "Arabic equation: negative number written ٣− (minus on the right), exponent left of the base",
    "status": "PASS",
    "detail": "ink height left half 27, right half 4 (digit left, minus right)"
+  },
+  {
+   "group": "brand",
+   "name": "app ids, names, storage keys and databases unchanged from build 22",
+   "status": "PASS",
+   "detail": "appId com.hameedalajja.safahat; storage keys kept 47/47; databases ['safahat-fonts', 'safahat-lib', 'safahat-library']; lost []"
+  },
+  {
+   "group": "brand",
+   "name": "icon and splash files: right sizes, opaque where stores require it, transparent layers where needed",
+   "status": "PASS",
+   "detail": "10 files + 5 themed-icon layers + 4 manifest icons; problems: []"
+  },
+  {
+   "group": "brand",
+   "name": "new identity in the app: navy chrome, gold save button, brand icon, opening screen (light and dark)",
+   "status": "PASS",
+   "detail": "[\"#0a1640\", \"#d9a441\", \"url(\\\"data:image/png;base64,iVB\", \"rgb(217, 164, 65)\", \"#0a1640\"]"
   },
   {
    "group": "core",

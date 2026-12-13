@@ -78,7 +78,7 @@ const head = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#0f1b1e">
+<meta name="theme-color" content="#0a1640">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}</style>
 </head>
 <body>
@@ -89,10 +89,11 @@ const WEB = process.argv.includes('--web');
 let pageHead = head;
 if (WEB) {
   for (const f of fs.readdirSync(path.join(root, 'web'))) fs.copyFileSync(path.join(root, 'web', f), path.join(www, f));
-  pageHead = head.replace('<meta name="theme-color" content="#0f1b1e">', `<meta name="theme-color" content="#0f1b1e">
+  pageHead = head.replace('<meta name="theme-color" content="#0a1640">', `<meta name="theme-color" content="#0a1640">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

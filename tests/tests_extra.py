@@ -211,3 +211,44 @@ async def t_eq_rtl(c):
       const P=__t.mathLayout('س^{٢}',60,x,true);
       return [leftTall,rightTall]})()""")
     return r[0] > r[1] * 2, f'ink height left half {r[0]}, right half {r[1]} (digit left, minus right)'
+
+# ---------------------------------------------------------------- brand identity (SAFAHAT PRO)
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+@test('brand', 'app ids, names, storage keys and databases unchanged from build 22')
+async def t_ids(c):
+    import re, subprocess
+    cap = json.load(open(os.path.join(ROOT, 'capacitor.config.json')))
+    old = subprocess.run(['git', '-C', ROOT, 'show', 'backup-baseline-22:src/safahat.html'], capture_output=True, text=True).stdout
+    new = open(os.path.join(ROOT, 'src/safahat.html'), encoding='utf8').read()
+    keys = lambda t: set(re.findall(r"safahat-[a-z0-9-]+", t))
+    dbs = lambda t: set(re.findall(r"indexedDB\.open\('([^']+)'", t))
+    lost = sorted(keys(old) - keys(new)); dlost = sorted(dbs(old) - dbs(new))
+    ok = cap['appId'] == 'com.hameedalajja.safahat' and cap['appName'] == 'صفحات' and not lost and not dlost and len(old) > 0
+    return ok, f"appId {cap['appId']}; storage keys kept {len(keys(old) & keys(new))}/{len(keys(old))}; databases {sorted(dbs(new))}; lost {lost + dlost}"
+
+@test('brand', 'icon and splash files: right sizes, opaque where stores require it, transparent layers where needed')
+async def t_brand_files(c):
+    from PIL import Image
+    want = {'assets/icon-only.png': (1024, False), 'assets/icon-foreground.png': (1024, True), 'assets/icon-background.png': (1024, False),
+            'assets/splash.png': (2732, False), 'assets/splash-dark.png': (2732, False), 'web/apple-touch-icon.png': (180, False),
+            'web/icon-192.png': (192, None), 'web/icon-512.png': (512, None), 'web/icon-maskable-512.png': (512, False), 'web/favicon-32.png': (32, None)}
+    bad = []
+    for f, (s, alpha) in want.items():
+        im = Image.open(os.path.join(ROOT, f)); has = im.mode in ('RGBA', 'LA') and im.getextrema()[3][0] < 255
+        if im.size != (s, s) or (alpha is not None and has != alpha): bad.append(f'{f} {im.size} {im.mode}')
+    for d in ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']:
+        p = os.path.join(ROOT, f'brand/android/res/mipmap-{d}/ic_launcher_monochrome.png')
+        if not os.path.exists(p): bad.append(p)
+    m = json.load(open(os.path.join(ROOT, 'web/manifest.webmanifest'), encoding='utf8'))
+    for i in m['icons']:
+        if not os.path.exists(os.path.join(ROOT, 'web', i['src'])): bad.append('manifest ' + i['src'])
+    return not bad, f"{len(want)} files + 5 themed-icon layers + {len(m['icons'])} manifest icons; problems: {bad}"
+
+@test('brand', 'new identity in the app: navy chrome, gold save button, brand icon, opening screen (light and dark)')
+async def t_brand_ui(c):
+    r = await c.m.evaluate("""(()=>{const cs=getComputedStyle(document.documentElement);
+      const b=document.querySelector('.brand .mk')||document.querySelector('.lbrand .mk');const bi=b?getComputedStyle(b).backgroundImage:'';
+      const t=document.createElement('div');t.className='cbtn primary';document.body.appendChild(t);const pb=getComputedStyle(t).backgroundColor;t.remove();
+      return [cs.getPropertyValue('--chrome').trim(),cs.getPropertyValue('--gold').trim(),bi.slice(0,30),pb,document.querySelector('meta[name=theme-color]').content]})()""")
+    ok = r[0] == '#0a1640' and r[1] == '#d9a441' and r[2].startswith('url("data:image/png') and r[3] == 'rgb(217, 164, 65)' and r[4] == '#0a1640'
+    return ok, json.dumps(r)

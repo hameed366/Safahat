@@ -13,3 +13,6 @@ tests/site/
 tests/__pycache__/
 tests/results/dl-*
 tests/results/*.png
+# brand kit output (rebuilt by brand/tools/build_kit.py; delivered as SAFAHAT-PRO-BRAND-KIT.zip)
+brand/SAFAHAT-PRO-BRAND-KIT/
+brand/masters/
