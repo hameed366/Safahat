@@ -1,4 +1,4 @@
-# Regression results (2026-12-13 04:26 UTC)
+# Regression results (2026-12-13 04:29 UTC)
 
 PASS: 38 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 
@@ -30,7 +30,7 @@ PASS: 38 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 | 24 | i18n | English: user guide fully in English | PASS | 0 sections with Arabic; first: Getting started and the library |
 | 25 | i18n | English: no Arabic left in main screens and sheets | PASS | {} |
 | 26 | security | saved GitHub token is never written back into the page | PASS | •••• fXYZ — اتركه فارغاً للإبقاء على الرمز المحفوظ |
-| 27 | security | backup file does not contain the GitHub token or the API key | PASS | 128767 bytes, 8 entries, token inside: False, key inside: False |
+| 27 | security | backup file does not contain the GitHub token or the API key | PASS | 128772 bytes, 8 entries, token inside: False, key inside: False |
 | 28 | security | saved PDF does not contain the GitHub token or the API key | PASS | [False, False] |
 | 29 | ocr | offline OCR reads digits and math symbols (numbers, %, /, =, -, decimals) | PASS | digits+symbols match 1.000; direction marks left: False |
 | 30 | geometry | angle-measure labels sit inside the angle and never touch either arm (10°–170°, any turn) | PASS | 270 cases, 0 touching  |

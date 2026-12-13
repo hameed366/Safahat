@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T04:26:09Z",
+ "when": "2026-12-13T04:29:14Z",
  "counts": {
   "PASS": 38,
   "FAIL": 0,
@@ -167,7 +167,7 @@
    "group": "security",
    "name": "backup file does not contain the GitHub token or the API key",
    "status": "PASS",
-   "detail": "128767 bytes, 8 entries, token inside: False, key inside: False"
+   "detail": "128772 bytes, 8 entries, token inside: False, key inside: False"
   },
   {
    "group": "security",
