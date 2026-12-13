@@ -26,3 +26,62 @@ async def t_even(c):
     hs = await m.evaluate("[...document.querySelectorAll('#tbG textarea')].filter(t=>t.dataset.ij.startsWith('0,')).map(t=>Math.round(t.getBoundingClientRect().height))")
     await m.click('#tbOk'); await m.wait_for_timeout(200)
     return len(set(hs)) == 1 and hs[0] > 40, str(hs)
+
+# ---------------------------------------------------------------- PDF tools, checked on real output files
+async def _dl(c, trigger_js, timeout=90000):
+    async with c.m.expect_download(timeout=timeout) as d:
+        await c.m.evaluate(trigger_js)
+    dl = await d.value; p = os.path.join(c.site, '..', 'results', 'dl-' + dl.suggested_filename.replace('/', '_'))
+    await dl.save_as(p); return p
+
+@test('pdf', 'permanent redaction removes the hidden text from the saved PDF')
+async def t_redact(c):
+    m = c.m; await m.evaluate("__t.setTab('redline');__t.setTool('redact')"); B = await c.helpers['bb'](m)
+    # PDF line 1 (y=720pt of 792) of page 1, x from 60pt to 400pt
+    W, H = B['width'], B['height']; y = B['y'] + H * (1 - 726/792)
+    await c.helpers['drag'](m, B['x'] + W*55/612, y - H*0.012, B['x'] + W*420/612, y + H*0.012)
+    n = await m.evaluate("__t.S.pages[0].annots.filter(a=>a.type==='redact').length")
+    if n != 1: return False, f'{n} redactions drawn'
+    r = await m.evaluate("""(async()=>{const b=await __t.buildPdf({});const d=await __t.pdfjs.getDocument({data:b}).promise;
+      const t=async n=>(await (await d.getPage(n)).getTextContent()).items.map(i=>i.str).join(' ');return [await t(1),await t(2),d.numPages]})()""")
+    gone = 'SECRET-0-0' not in r[0]; kept = 'SECRET-1-0' in r[1]
+    return gone and kept and r[2] == 3, f'page1 has SECRET-0-0: {not gone}; page2 text kept: {kept}'
+
+@test('pdf', 'export to Word (.docx) contains the document text')
+async def t_docx(c):
+    import zipfile
+    p = await _dl(c, "__t.runTool('word')")
+    z = zipfile.ZipFile(p); x = z.read('word/document.xml').decode('utf8')
+    return 'SECRET-1-3' in x, os.path.basename(p) + f' {os.path.getsize(p)} bytes'
+
+@test('pdf', 'export to text (.txt)')
+async def t_txt(c):
+    p = await _dl(c, "__t.runTool('txt')"); t = open(p, encoding='utf8').read()
+    return 'SECRET-2-5' in t, f'{len(t)} chars'
+
+@test('pdf', 'export to Excel (.xlsx), offline library')
+async def t_xlsx(c):
+    import zipfile
+    p = await _dl(c, "__t.runTool('xlsx')"); z = zipfile.ZipFile(p)
+    names = z.namelist(); allx = ''.join(z.read(n).decode('utf8', 'ignore') for n in names if n.endswith('.xml'))
+    return 'xl/workbook.xml' in names and 'SECRET' in allx, f'{len(names)} parts'
+
+@test('pdf', 'export to PowerPoint (.pptx), offline library')
+async def t_pptx(c):
+    import zipfile
+    p = await _dl(c, "__t.runTool('pptx')", 120000); z = zipfile.ZipFile(p); names = z.namelist()
+    return 'ppt/presentation.xml' in names and sum(n.startswith('ppt/slides/slide') for n in names) >= 3, f'{len(names)} parts'
+
+@test('pdf', 'compress keeps a valid PDF with all pages')
+async def t_compress(c):
+    r = await c.m.evaluate("""(async()=>{const b=await __t.buildPdf({});const out=await __t.compressBytes2(b,{q:.6,dpi:110,smart:true});
+      const d=await __t.pdfjs.getDocument({data:out.slice(0)}).promise;return [b.length,out.length,d.numPages]})()""")
+    return r[2] == 3 and r[1] > 500, f'{r[0]} -> {r[1]} bytes, {r[2]} pages'
+
+@test('pdf', 'print: pages are prepared and the print dialog is called')
+async def t_print(c):
+    m = c.m
+    await m.evaluate("""window.__printed=-1;new MutationObserver(ms=>{for(const mu of ms)for(const n of mu.addedNodes)if(n.tagName==='IFRAME'){try{n.contentWindow.print=()=>{window.__printed=n.contentDocument.images.length;};}catch(e){}}}).observe(document.body,{childList:true})""")
+    await m.evaluate("__t.printDoc()")
+    await m.wait_for_function("window.__printed>=0", timeout=60000)
+    n = await m.evaluate("window.__printed"); return n == 3, f'{n} page images sent to print'
