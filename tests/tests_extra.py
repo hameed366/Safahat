@@ -118,3 +118,33 @@ async def t_en_screens(c):
         await m.evaluate("__t.closeSheet()"); await m.wait_for_timeout(250)
     await m.evaluate("__t.setTab('view');__t.setAppLanguage('ar')"); await m.wait_for_timeout(400)
     return not found, json.dumps(found, ensure_ascii=False)[:280]
+
+# ---------------------------------------------------------------- secrets
+FAKE_GH = 'github_pat_TESTONLY1234567890abcdefXYZ'
+FAKE_AI = 'sk-ant-TESTONLY-1234567890abcdefghij'
+@test('security', 'saved GitHub token is never written back into the page')
+async def t_tok_dom(c):
+    m = c.m
+    await m.evaluate(f"localStorage.setItem('safahat-gh',JSON.stringify({{repo:'me/sync',token:'{FAKE_GH}'}}));localStorage.setItem('safahat-api-key','{FAKE_AI}')")
+    await m.evaluate("__t.ghSetupSheet()"); await m.wait_for_timeout(300)
+    html = await m.evaluate("document.documentElement.outerHTML"); vals = await m.evaluate("[...document.querySelectorAll('input')].map(i=>i.value).join('|')")
+    ph = await m.evaluate("document.getElementById('ghTok').placeholder")
+    await m.evaluate("__t.closeSheet()"); await m.wait_for_timeout(200)
+    return FAKE_GH not in html and FAKE_GH not in vals and ph.startswith('••••'), ph
+
+@test('security', 'backup file does not contain the GitHub token or the API key')
+async def t_backup_secrets(c):
+    m = c.m
+    r = await m.evaluate(f"""(async()=>{{const {{bytes}}=await __t.buildBackupZip({{}});const z=await JSZip.loadAsync(bytes);let all='';
+      for(const n of Object.keys(z.files)){{if(z.files[n].dir)continue;const t=await z.files[n].async('string');all+=t;}}
+      return [bytes.length,all.includes('{FAKE_GH}'),all.includes('{FAKE_AI}'),Object.keys(z.files).length]}})()""")
+    await m.evaluate("localStorage.removeItem('safahat-gh');localStorage.removeItem('safahat-api-key')")
+    return (not r[1]) and (not r[2]) and r[0] > 100, f'{r[0]} bytes, {r[3]} entries, token inside: {r[1]}, key inside: {r[2]}'
+
+@test('security', 'saved PDF does not contain the GitHub token or the API key')
+async def t_pdf_secrets(c):
+    m = c.m
+    await m.evaluate(f"localStorage.setItem('safahat-gh',JSON.stringify({{repo:'me/sync',token:'{FAKE_GH}'}}));localStorage.setItem('safahat-api-key','{FAKE_AI}')")
+    r = await m.evaluate(f"""(async()=>{{const b=await __t.buildPdf({{}});const s=new TextDecoder('latin1').decode(b);return [s.includes('{FAKE_GH}'),s.includes('{FAKE_AI}')]}})()""")
+    await m.evaluate("localStorage.removeItem('safahat-gh');localStorage.removeItem('safahat-api-key')")
+    return not r[0] and not r[1], str(r)

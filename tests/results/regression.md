@@ -1,6 +1,6 @@
-# Regression results (2026-12-13 03:37 UTC)
+# Regression results (2026-12-13 03:38 UTC)
 
-PASS: 27 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
+PASS: 30 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 
 | # | Group | Check | Status | Detail |
 |---|---|---|---|---|
@@ -25,9 +25,12 @@ PASS: 27 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 | 19 | pdf | export to text (.txt) | PASS | 2551 chars |
 | 20 | pdf | export to Excel (.xlsx), offline library | PASS | 12 parts |
 | 21 | pdf | export to PowerPoint (.pptx), offline library | PASS | 50 parts |
-| 22 | pdf | compress keeps a valid PDF with all pages | PASS | 218104 -> 81876 bytes, 3 pages |
+| 22 | pdf | compress keeps a valid PDF with all pages | PASS | 218103 -> 81875 bytes, 3 pages |
 | 23 | pdf | print: pages are prepared and the print dialog is called | PASS | 3 page images sent to print |
 | 24 | i18n | English: user guide fully in English | PASS | 0 sections with Arabic; first: Getting started and the library |
 | 25 | i18n | English: no Arabic left in main screens and sheets | PASS | {} |
-| 26 | core | no JavaScript errors on the main page | PASS |  |
-| 27 | core | no outside requests (offline) | PASS |  |
+| 26 | security | saved GitHub token is never written back into the page | PASS | •••• fXYZ — اتركه فارغاً للإبقاء على الرمز المحفوظ |
+| 27 | security | backup file does not contain the GitHub token or the API key | PASS | 128770 bytes, 8 entries, token inside: False, key inside: False |
+| 28 | security | saved PDF does not contain the GitHub token or the API key | PASS | [False, False] |
+| 29 | core | no JavaScript errors on the main page | PASS |  |
+| 30 | core | no outside requests (offline) | PASS |  |

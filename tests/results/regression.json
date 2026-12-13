@@ -1,7 +1,7 @@
 {
- "when": "2026-12-13T03:37:04Z",
+ "when": "2026-12-13T03:38:27Z",
  "counts": {
-  "PASS": 27,
+  "PASS": 30,
   "FAIL": 0,
   "UNTESTED": 0,
   "BLOCKED": 0
@@ -137,7 +137,7 @@
    "group": "pdf",
    "name": "compress keeps a valid PDF with all pages",
    "status": "PASS",
-   "detail": "218104 -> 81876 bytes, 3 pages"
+   "detail": "218103 -> 81875 bytes, 3 pages"
   },
   {
    "group": "pdf",
@@ -156,6 +156,24 @@
    "name": "English: no Arabic left in main screens and sheets",
    "status": "PASS",
    "detail": "{}"
+  },
+  {
+   "group": "security",
+   "name": "saved GitHub token is never written back into the page",
+   "status": "PASS",
+   "detail": "•••• fXYZ — اتركه فارغاً للإبقاء على الرمز المحفوظ"
+  },
+  {
+   "group": "security",
+   "name": "backup file does not contain the GitHub token or the API key",
+   "status": "PASS",
+   "detail": "128770 bytes, 8 entries, token inside: False, key inside: False"
+  },
+  {
+   "group": "security",
+   "name": "saved PDF does not contain the GitHub token or the API key",
+   "status": "PASS",
+   "detail": "[False, False]"
   },
   {
    "group": "core",
