@@ -1,0 +1,173 @@
+{
+ "when": "2026-12-13T03:37:04Z",
+ "counts": {
+  "PASS": 27,
+  "FAIL": 0,
+  "UNTESTED": 0,
+  "BLOCKED": 0
+ },
+ "results": [
+  {
+   "group": "core",
+   "name": "app loads offline with no errors",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "core",
+   "name": "open a 3-page PDF",
+   "status": "PASS",
+   "detail": "3 pages"
+  },
+  {
+   "group": "draw",
+   "name": "pen stroke",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "draw",
+   "name": "axes: flat drag does not freeze (build 21 fix)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "draw",
+   "name": "tap shape opens properties; grid on",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "math",
+   "name": "Arabic negatives: minus on the right (٣−), Latin -3",
+   "status": "PASS",
+   "detail": "[\"٣−\", \"-3\", \"4\", -3, -2.5, -2.5, null]"
+  },
+  {
+   "group": "draw",
+   "name": "number line custom range 0..1 step ٠٫٢٥",
+   "status": "PASS",
+   "detail": "[0, 1, 0.25]"
+  },
+  {
+   "group": "table",
+   "name": "table cells + merge first row",
+   "status": "PASS",
+   "detail": "[[0, 0, 1, 3]]"
+  },
+  {
+   "group": "math",
+   "name": "insert equation with the equation tool",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "guide",
+   "name": "user guide: 22 sections, opens on table, search",
+   "status": "PASS",
+   "detail": "[22, ['table']] ['table']"
+  },
+  {
+   "group": "core",
+   "name": "undo",
+   "status": "PASS",
+   "detail": "5->4"
+  },
+  {
+   "group": "export",
+   "name": "save PDF with annotations and reopen",
+   "status": "PASS",
+   "detail": "49838 bytes 3 pages"
+  },
+  {
+   "group": "i18n",
+   "name": "English interface",
+   "status": "PASS",
+   "detail": "Annotate"
+  },
+  {
+   "group": "core",
+   "name": "IndexedDB library available",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "table",
+   "name": "long cell text wraps onto lines on the page instead of shrinking to one line",
+   "status": "PASS",
+   "detail": "[4, 16, 1, 20, 2]"
+  },
+  {
+   "group": "table",
+   "name": "cells sheet: cells of one row share one height",
+   "status": "PASS",
+   "detail": "[350, 350, 350]"
+  },
+  {
+   "group": "pdf",
+   "name": "permanent redaction removes the hidden text from the saved PDF",
+   "status": "PASS",
+   "detail": "page1 has SECRET-0-0: False; page2 text kept: True"
+  },
+  {
+   "group": "pdf",
+   "name": "export to Word (.docx) contains the document text",
+   "status": "PASS",
+   "detail": "dl-qa-3.docx 16407 bytes"
+  },
+  {
+   "group": "pdf",
+   "name": "export to text (.txt)",
+   "status": "PASS",
+   "detail": "2551 chars"
+  },
+  {
+   "group": "pdf",
+   "name": "export to Excel (.xlsx), offline library",
+   "status": "PASS",
+   "detail": "12 parts"
+  },
+  {
+   "group": "pdf",
+   "name": "export to PowerPoint (.pptx), offline library",
+   "status": "PASS",
+   "detail": "50 parts"
+  },
+  {
+   "group": "pdf",
+   "name": "compress keeps a valid PDF with all pages",
+   "status": "PASS",
+   "detail": "218104 -> 81876 bytes, 3 pages"
+  },
+  {
+   "group": "pdf",
+   "name": "print: pages are prepared and the print dialog is called",
+   "status": "PASS",
+   "detail": "3 page images sent to print"
+  },
+  {
+   "group": "i18n",
+   "name": "English: user guide fully in English",
+   "status": "PASS",
+   "detail": "0 sections with Arabic; first: Getting started and the library"
+  },
+  {
+   "group": "i18n",
+   "name": "English: no Arabic left in main screens and sheets",
+   "status": "PASS",
+   "detail": "{}"
+  },
+  {
+   "group": "core",
+   "name": "no JavaScript errors on the main page",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "core",
+   "name": "no outside requests (offline)",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

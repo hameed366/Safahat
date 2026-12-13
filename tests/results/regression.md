@@ -1,0 +1,33 @@
+# Regression results (2026-12-13 03:37 UTC)
+
+PASS: 27 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
+
+| # | Group | Check | Status | Detail |
+|---|---|---|---|---|
+| 1 | core | app loads offline with no errors | PASS |  |
+| 2 | core | open a 3-page PDF | PASS | 3 pages |
+| 3 | draw | pen stroke | PASS |  |
+| 4 | draw | axes: flat drag does not freeze (build 21 fix) | PASS |  |
+| 5 | draw | tap shape opens properties; grid on | PASS |  |
+| 6 | math | Arabic negatives: minus on the right (٣−), Latin -3 | PASS | ["٣−", "-3", "4", -3, -2.5, -2.5, null] |
+| 7 | draw | number line custom range 0..1 step ٠٫٢٥ | PASS | [0, 1, 0.25] |
+| 8 | table | table cells + merge first row | PASS | [[0, 0, 1, 3]] |
+| 9 | math | insert equation with the equation tool | PASS |  |
+| 10 | guide | user guide: 22 sections, opens on table, search | PASS | [22, ['table']] ['table'] |
+| 11 | core | undo | PASS | 5->4 |
+| 12 | export | save PDF with annotations and reopen | PASS | 49838 bytes 3 pages |
+| 13 | i18n | English interface | PASS | Annotate |
+| 14 | core | IndexedDB library available | PASS |  |
+| 15 | table | long cell text wraps onto lines on the page instead of shrinking to one line | PASS | [4, 16, 1, 20, 2] |
+| 16 | table | cells sheet: cells of one row share one height | PASS | [350, 350, 350] |
+| 17 | pdf | permanent redaction removes the hidden text from the saved PDF | PASS | page1 has SECRET-0-0: False; page2 text kept: True |
+| 18 | pdf | export to Word (.docx) contains the document text | PASS | dl-qa-3.docx 16407 bytes |
+| 19 | pdf | export to text (.txt) | PASS | 2551 chars |
+| 20 | pdf | export to Excel (.xlsx), offline library | PASS | 12 parts |
+| 21 | pdf | export to PowerPoint (.pptx), offline library | PASS | 50 parts |
+| 22 | pdf | compress keeps a valid PDF with all pages | PASS | 218104 -> 81876 bytes, 3 pages |
+| 23 | pdf | print: pages are prepared and the print dialog is called | PASS | 3 page images sent to print |
+| 24 | i18n | English: user guide fully in English | PASS | 0 sections with Arabic; first: Getting started and the library |
+| 25 | i18n | English: no Arabic left in main screens and sheets | PASS | {} |
+| 26 | core | no JavaScript errors on the main page | PASS |  |
+| 27 | core | no outside requests (offline) | PASS |  |

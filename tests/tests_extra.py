@@ -85,3 +85,36 @@ async def t_print(c):
     await m.evaluate("__t.printDoc()")
     await m.wait_for_function("window.__printed>=0", timeout=60000)
     n = await m.evaluate("window.__printed"); return n == 3, f'{n} page images sent to print'
+
+# ---------------------------------------------------------------- English interface completeness
+ARABIC_OK = ['س، ٣', 'س، ص، ١٢٣', 'عربي', '٣−', 'صفحات']
+async def _arabic_left(m):
+    return await m.evaluate("""(()=>{const ok=%s;const out=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+      while(n=w.nextNode()){const t=n.nodeValue.trim();if(!t||!/[\\u0600-\\u06FF]/.test(t))continue;const el=n.parentElement;if(!el||el.closest('.uc,script,style,[hidden],.pg,.thumbs'))continue;
+        const r=el.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(el).visibility==='hidden')continue;if(ok.some(o=>t.includes(o)&&t.replace(o,'').replace(/[\\u0600-\\u06FF]/g,'').length===t.replace(o,'').length))continue;out.push(t.slice(0,60));}
+      return [...new Set(out)]})()""" % json.dumps(ARABIC_OK, ensure_ascii=False))
+
+@test('i18n', 'English: user guide fully in English')
+async def t_en_guide(c):
+    m = c.m; await m.evaluate("__t.setAppLanguage('en')"); await m.wait_for_timeout(500)
+    await m.evaluate("__t.guideSheet('table')"); await m.wait_for_timeout(400)
+    left = await m.evaluate("[...document.querySelectorAll('#gdL details')].map(d=>d.textContent).filter(t=>/[\\u0600-\\u06FF]/.test(t.replace(/س، ص، ١٢٣|س، ٣|٣−|عربي/g,''))).length")
+    title = await m.evaluate("document.querySelector('#gdL summary b').textContent")
+    await m.evaluate("__t.closeSheet()"); await m.wait_for_timeout(300); await m.evaluate("__t.setAppLanguage('ar')"); await m.wait_for_timeout(400)
+    return left == 0 and title.startswith('Getting'), f'{left} sections with Arabic; first: {title}'
+
+@test('i18n', 'English: no Arabic left in main screens and sheets')
+async def t_en_screens(c):
+    m = c.m; await m.evaluate("__t.setAppLanguage('en')"); await m.wait_for_timeout(600)
+    found = {}
+    for name, js in [('annotate', "__t.setTab('annot');__t.setTool('marker')"), ('draw-numline', "__t.setTab('draw');__t.setTool('numline')"), ('draw-table', "__t.setTab('annot');__t.setTool('table')"),
+                     ('tools', "__t.setTab('tools')"), ('guide', "__t.setTab('view');__t.guideSheet('start')"), ('pages', "__t.setTab('pages')"), ('ai', "__t.setTab('ai')"), ('files', "__t.setTab('files')"),
+                     ('read', "__t.setTab('view')"), ('table-sheet', "__t.setTab('annot');(()=>{const p=__t.S.pages[0],a=p.annots.find(a=>a.type==='table');__t.tableSheet(p.id,a)})()"),
+                     ('axes-props', "(()=>{const p=__t.S.pages[0],a=p.annots.find(a=>a.type==='axes');__t.itemSheet(p.id,a)})()"),
+                     ('numline-props', "(()=>{const p=__t.S.pages[0],a=p.annots.find(a=>a.type==='numline');__t.itemSheet(p.id,a)})()")]:
+        await m.evaluate(js); await m.wait_for_timeout(500)
+        left = await _arabic_left(m)
+        if left: found[name] = left[:6]
+        await m.evaluate("__t.closeSheet()"); await m.wait_for_timeout(250)
+    await m.evaluate("__t.setTab('view');__t.setAppLanguage('ar')"); await m.wait_for_timeout(400)
+    return not found, json.dumps(found, ensure_ascii=False)[:280]
