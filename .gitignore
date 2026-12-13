@@ -11,3 +11,5 @@ ios/
 tessdata/
 tests/site/
 tests/__pycache__/
+tests/results/dl-*
+tests/results/*.png
