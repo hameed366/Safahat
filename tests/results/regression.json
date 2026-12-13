@@ -1,7 +1,7 @@
 {
- "when": "2026-12-13T04:29:14Z",
+ "when": "2026-12-13T05:50:52Z",
  "counts": {
-  "PASS": 38,
+  "PASS": 41,
   "FAIL": 0,
   "UNTESTED": 0,
   "BLOCKED": 0
@@ -137,7 +137,7 @@
    "group": "pdf",
    "name": "compress keeps a valid PDF with all pages",
    "status": "PASS",
-   "detail": "218104 -> 81876 bytes, 3 pages"
+   "detail": "218103 -> 81876 bytes, 3 pages"
   },
   {
    "group": "pdf",
@@ -167,7 +167,7 @@
    "group": "security",
    "name": "backup file does not contain the GitHub token or the API key",
    "status": "PASS",
-   "detail": "128772 bytes, 8 entries, token inside: False, key inside: False"
+   "detail": "128769 bytes, 8 entries, token inside: False, key inside: False"
   },
   {
    "group": "security",
@@ -222,6 +222,24 @@
    "name": "new identity in the app: navy chrome, gold save button, brand icon, opening screen (light and dark)",
    "status": "PASS",
    "detail": "[\"#0a1640\", \"#d9a441\", \"url(\\\"data:image/png;base64,iVB\", \"rgb(217, 164, 65)\", \"#0a1640\"]"
+  },
+  {
+   "group": "ink",
+   "name": "pen strokes are never lost: system-cancelled stroke, slow small letter, small toothy handwriting next to a dot; real scribble still erases",
+   "status": "PASS",
+   "detail": "{\"cancelled_stroke_kept\": 1, \"slow_small_letter_kept\": 1, \"options_circle_opened\": false, \"small_teeth_and_dot_kept\": \"2/2\", \"real_scribble_erased_word\": true}"
+  },
+  {
+   "group": "ink",
+   "name": "on-device pen measurement: starts, records pen events, reports, stops",
+   "status": "PASS",
+   "detail": "12 result rows; first: ['مدة القياس\\t١٫٥ ث، ٣ ضربة قلم', 'أحداث القلم في الثانية أثناء الكتابة\\t١٣٠']"
+  },
+  {
+   "group": "parity",
+   "name": "zero feature loss: every mode, tool, catalogue tool, library tool, dialog, palette, storage key and database of build 22 is still there",
+   "status": "PASS",
+   "detail": "317 build-22 items checked; missing: []"
   },
   {
    "group": "core",

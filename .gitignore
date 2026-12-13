@@ -17,3 +17,5 @@ tests/results/*.png
 brand/SAFAHAT-PRO-BRAND-KIT/
 brand/masters/
 __pycache__/
+tests/site-base/
+tests/results/reg-*.json

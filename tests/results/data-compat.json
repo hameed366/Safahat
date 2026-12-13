@@ -1,0 +1,22 @@
+{
+ "status": "PASS",
+ "build22_saved_annotations": 8,
+ "branch_read_annotations": 8,
+ "identical_annotations": true,
+ "pdf_bytes_same": true,
+ "storage_keys": [
+  "safahat-language",
+  "safahat-mathdir",
+  "safahat-seeded"
+ ],
+ "stores": [
+  "data",
+  "docs",
+  "folders"
+ ],
+ "library_docs": 2,
+ "library_items_shown": 2,
+ "opened_in_branch_annotations": 8,
+ "ink_pixels_drawn": 43996,
+ "errors": []
+}

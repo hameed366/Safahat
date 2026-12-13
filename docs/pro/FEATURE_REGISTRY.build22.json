@@ -1,0 +1,857 @@
+{
+ "generated": "2026-12-13T05:09:20.702Z",
+ "source": "/tmp/base22.html",
+ "bytes": 1164847,
+ "modes": [
+  {
+   "id": "view",
+   "label": "القراءة",
+   "sub": "تكبير، وضع ليلي، بحث، قراءة بصوت",
+   "tools": []
+  },
+  {
+   "id": "annot",
+   "label": "التعليق",
+   "sub": "تظليل، نص، كتابة يدوية، تحديد ذكي",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "marker",
+    "hltext",
+    "under",
+    "strike",
+    "text",
+    "eq",
+    "table",
+    "hwrite",
+    "note",
+    "voice",
+    "stamp",
+    "eraser"
+   ]
+  },
+  {
+   "id": "draw",
+   "label": "الرسم",
+   "sub": "قلم، أشكال، أسهم",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "pen",
+    "hwrite",
+    "poly",
+    "rect",
+    "ellipse",
+    "sector",
+    "tri",
+    "rtri",
+    "para",
+    "trap",
+    "rhomb",
+    "line",
+    "arrow",
+    "darrow",
+    "axes",
+    "numline",
+    "table",
+    "eq",
+    "eraser"
+   ]
+  },
+  {
+   "id": "edit",
+   "label": "تحرير PDF",
+   "sub": "تعديل نصوص الملف وصوره وروابطه",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "edittext",
+    "text",
+    "image",
+    "link",
+    "whiteout",
+    "eraser"
+   ]
+  },
+  {
+   "id": "sign",
+   "label": "التعبئة والتوقيع",
+   "sub": "تعبئة النماذج، توقيع، ختم",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "text",
+    "hwrite",
+    "sign",
+    "stamp",
+    "eraser"
+   ]
+  },
+  {
+   "id": "insert",
+   "label": "الإدراج",
+   "sub": "صفحات، ملفات، صور، مسح ضوئي",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "image",
+    "link",
+    "note",
+    "voice",
+    "eraser"
+   ]
+  },
+  {
+   "id": "fav",
+   "label": "المفضلة",
+   "sub": "أقلامك وأدواتك المحفوظة",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "pen",
+    "hwrite",
+    "marker",
+    "rect",
+    "ellipse",
+    "tri",
+    "rtri",
+    "line",
+    "arrow",
+    "darrow",
+    "eraser"
+   ]
+  },
+  {
+   "id": "measure",
+   "label": "القياس",
+   "sub": "أطوال، محيط، مساحة، زوايا",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "mdist",
+    "mperim",
+    "marea",
+    "mangle",
+    "eraser"
+   ]
+  },
+  {
+   "id": "redline",
+   "label": "الحجب",
+   "sub": "إخفاء المعلومات الحساسة",
+   "tools": [
+    "browse",
+    "move",
+    "lasso",
+    "redact",
+    "whiteout",
+    "eraser"
+   ]
+  },
+  {
+   "id": "pages",
+   "label": "الصفحات",
+   "sub": "ترتيب، تدوير، حذف، استخراج",
+   "tools": []
+  },
+  {
+   "id": "tools",
+   "label": "التصدير والأدوات",
+   "sub": "تقسيم، ضغط، تحويل، علامة مائية",
+   "tools": []
+  },
+  {
+   "id": "ai",
+   "label": "المساعد الذكي",
+   "sub": "محادثة، ترجمة، شرح، اختبارات",
+   "tools": []
+  },
+  {
+   "id": "files",
+   "label": "المجلد الخاص",
+   "sub": "ملفات مشفّرة برمز سري ونسخ محفوظة",
+   "tools": []
+  }
+ ],
+ "tools": [
+  {
+   "id": "browse",
+   "label": "تصفّح"
+  },
+  {
+   "id": "move",
+   "label": "تحريك"
+  },
+  {
+   "id": "pen",
+   "label": "قلم"
+  },
+  {
+   "id": "marker",
+   "label": "تظليل"
+  },
+  {
+   "id": "text",
+   "label": "نص"
+  },
+  {
+   "id": "rect",
+   "label": "مستطيل"
+  },
+  {
+   "id": "ellipse",
+   "label": "دائرة"
+  },
+  {
+   "id": "sector",
+   "label": "قطاع دائري"
+  },
+  {
+   "id": "tri",
+   "label": "مثلث"
+  },
+  {
+   "id": "rtri",
+   "label": "قائم الزاوية"
+  },
+  {
+   "id": "para",
+   "label": "متوازي أضلاع"
+  },
+  {
+   "id": "trap",
+   "label": "شبه منحرف"
+  },
+  {
+   "id": "rhomb",
+   "label": "معيّن"
+  },
+  {
+   "id": "axes",
+   "label": "محاور"
+  },
+  {
+   "id": "numline",
+   "label": "خط الأعداد"
+  },
+  {
+   "id": "darrow",
+   "label": "سهم مزدوج"
+  },
+  {
+   "id": "table",
+   "label": "جدول"
+  },
+  {
+   "id": "eq",
+   "label": "معادلة"
+  },
+  {
+   "id": "line",
+   "label": "خط"
+  },
+  {
+   "id": "arrow",
+   "label": "سهم"
+  },
+  {
+   "id": "sign",
+   "label": "توقيع"
+  },
+  {
+   "id": "stamp",
+   "label": "ختم"
+  },
+  {
+   "id": "image",
+   "label": "صورة"
+  },
+  {
+   "id": "whiteout",
+   "label": "تغطية"
+  },
+  {
+   "id": "redact",
+   "label": "حجب"
+  },
+  {
+   "id": "eraser",
+   "label": "ممحاة"
+  },
+  {
+   "id": "edittext",
+   "label": "تحرير النص"
+  },
+  {
+   "id": "hltext",
+   "label": "تظليل نص"
+  },
+  {
+   "id": "under",
+   "label": "تسطير"
+  },
+  {
+   "id": "strike",
+   "label": "شطب"
+  },
+  {
+   "id": "note",
+   "label": "ملاحظة"
+  },
+  {
+   "id": "voice",
+   "label": "ملاحظة صوتية"
+  },
+  {
+   "id": "link",
+   "label": "رابط"
+  },
+  {
+   "id": "lasso",
+   "label": "تحديد"
+  },
+  {
+   "id": "hwrite",
+   "label": "كتابة إلى نص"
+  },
+  {
+   "id": "poly",
+   "label": "مضلّع"
+  },
+  {
+   "id": "mdist",
+   "label": "طول"
+  },
+  {
+   "id": "mperim",
+   "label": "محيط"
+  },
+  {
+   "id": "marea",
+   "label": "مساحة"
+  },
+  {
+   "id": "mangle",
+   "label": "زاوية"
+  }
+ ],
+ "toolsCatalogue": [
+  {
+   "group": "تنظيم الملف",
+   "items": [
+    {
+     "id": "merge",
+     "label": "دمج ملفات",
+     "what": "أضف ملفات PDF أو صوراً إلى نهاية الملف الحالي"
+    },
+    {
+     "id": "split",
+     "label": "تقسيم الملف",
+     "what": "قسّم الملف حسب نطاقات صفحات أو صفحة لكل ملف"
+    },
+    {
+     "id": "pages",
+     "label": "ترتيب الصفحات",
+     "what": "تدوير وحذف ونقل ونسخ واستخراج الصفحات"
+    },
+    {
+     "id": "blank",
+     "label": "إدراج صفحة فارغة",
+     "what": "بعد الصفحة الحالية للكتابة أو الرسم"
+    },
+    {
+     "id": "bm",
+     "label": "الفهرس والإشارات",
+     "what": "إشارات للصفحات، أو فهرس كامل يُنشئه المساعد الذكي"
+    }
+   ]
+  },
+  {
+   "group": "التحرير والنماذج",
+   "items": [
+    {
+     "id": "edittext",
+     "label": "تحرير النص",
+     "what": "اضغط على أي سطر في الملف وعدّل كلماته مباشرة"
+    },
+    {
+     "id": "form",
+     "label": "تعبئة النماذج",
+     "what": "املأ حقول النماذج وتُدمج القيم في الملف عند الحفظ"
+    },
+    {
+     "id": "link",
+     "label": "إضافة روابط",
+     "what": "روابط لمواقع الإنترنت أو لصفحات داخل الملف"
+    },
+    {
+     "id": "note",
+     "label": "ملاحظات لاصقة",
+     "what": "تعليقات تظهر في أي قارئ PDF عند فتح الملف"
+    },
+    {
+     "id": "lasso",
+     "label": "التحديد الذكي",
+     "what": "حدّد عناصر أو نصاً بالرسم حولها ثم اختر: نسخ، لون، شرح، ترجمة وغيرها"
+    },
+    {
+     "id": "hwrite",
+     "label": "الكتابة اليدوية إلى نص ومعادلات",
+     "what": "اكتب بيدك فتتحول كتابتك إلى نص مطبوع أو معادلة رياضية منسّقة"
+    }
+   ]
+  },
+  {
+   "group": "الماسح الضوئي",
+   "items": [
+    {
+     "id": "scan",
+     "label": "مسح بالكاميرا",
+     "what": "التقط المستند فتُكتشف حدوده ويُقص ويُصحَّح ميله تلقائياً"
+    },
+    {
+     "id": "imgs",
+     "label": "صور إلى PDF",
+     "what": "اختر صوراً من جهازك لتُقص وتُحسَّن وتُجمع في ملف"
+    },
+    {
+     "id": "idcard",
+     "label": "البطاقة المدنية",
+     "what": "الوجهان في صفحة واحدة بالحجم الحقيقي للطباعة"
+    },
+    {
+     "id": "filter",
+     "label": "فلاتر الصفحات",
+     "what": "سحري، مستند، رمادي، زاهٍ، فاتح لصفحات الملف"
+    },
+    {
+     "id": "ocr",
+     "label": "التعرّف الضوئي OCR",
+     "what": "استخراج النص العربي والإنجليزي من الصفحات المصوّرة"
+    }
+   ]
+  },
+  {
+   "group": "التحويل والضغط",
+   "items": [
+    {
+     "id": "word",
+     "label": "PDF إلى Word",
+     "what": "استخراج النص إلى مستند Word يدعم العربية"
+    },
+    {
+     "id": "xlsx",
+     "label": "PDF إلى Excel",
+     "what": "الجداول والنصوص إلى خلايا، ورقة لكل صفحة"
+    },
+    {
+     "id": "pptx",
+     "label": "PDF إلى PowerPoint",
+     "what": "كل صفحة شريحة بجودة عالية مع نصها في الملاحظات"
+    },
+    {
+     "id": "toimg",
+     "label": "PDF إلى صور",
+     "what": "صدّر الصفحات كصور PNG أو JPG"
+    },
+    {
+     "id": "txt",
+     "label": "PDF إلى نص",
+     "what": "ملف نصي بكل محتوى الملف"
+    },
+    {
+     "id": "compress",
+     "label": "ضغط الحجم",
+     "what": "تصغير حجم ملف PDF مفتوح أو من جهازك"
+    },
+    {
+     "id": "imgtool",
+     "label": "ضغط الصور وتحويل صيغتها",
+     "what": "JPG وPNG وWebP، مع تصغير الأبعاد والحجم"
+    }
+   ]
+  },
+  {
+   "group": "الحماية والأمان",
+   "items": [
+    {
+     "id": "protect",
+     "label": "حماية بكلمة مرور",
+     "what": "قفل الملف بكلمة مرور وتحديد صلاحيات الطباعة والنسخ"
+    },
+    {
+     "id": "vault",
+     "label": "المجلد الخاص",
+     "what": "ملفات مشفّرة برمز سري لا تُفتح إلا به"
+    },
+    {
+     "id": "redact",
+     "label": "حجب المعلومات",
+     "what": "إخفاء دائم للبيانات الحساسة قبل المشاركة"
+    },
+    {
+     "id": "wm",
+     "label": "علامة مائية",
+     "what": "نص شفاف على كل الصفحات مثل اسم المدرسة"
+    },
+    {
+     "id": "num",
+     "label": "ترقيم الصفحات",
+     "what": "أرقام عربية أو إنجليزية بأشكال مختلفة"
+    }
+   ]
+  },
+  {
+   "group": "التوقيع والمراجعة",
+   "items": [
+    {
+     "id": "sign",
+     "label": "توقيع الملف",
+     "what": "ارسم توقيعك واحفظه لاستخدامه لاحقاً"
+    },
+    {
+     "id": "stamp",
+     "label": "أختام التصحيح",
+     "what": "ممتاز، أحسنت، راجع الحل، أو ختم تكتبه بنفسك"
+    },
+    {
+     "id": "comments",
+     "label": "قائمة التعليقات",
+     "what": "كل التعليقات والتعديلات في مكان واحد مع تصديرها"
+    },
+    {
+     "id": "search",
+     "label": "البحث في النص",
+     "what": "بالكلمات أو بالمعنى، والانتقال إلى الصفحة مباشرة"
+    },
+    {
+     "id": "speak",
+     "label": "قراءة بصوت",
+     "what": "استمع إلى نص الصفحة الحالية"
+    },
+    {
+     "id": "present",
+     "label": "عرض تقديمي",
+     "what": "اعرض الملف بملء الشاشة صفحةً صفحة"
+    }
+   ]
+  },
+  {
+   "group": "التحويل إلى PDF والمقارنة",
+   "items": [
+    {
+     "id": "anypdf",
+     "label": "تحويل أي ملف إلى PDF",
+     "what": "نص، جدول CSV، مستند Word، أو صور"
+    },
+    {
+     "id": "txt2pdf",
+     "label": "نص إلى PDF",
+     "what": "اكتب أو الصق نصاً عربياً أو إنكليزياً فيصير ملفاً"
+    },
+    {
+     "id": "csv2pdf",
+     "label": "جدول CSV إلى PDF",
+     "what": "جدول منسّق يتكرر رأسه في كل صفحة"
+    },
+    {
+     "id": "docx2pdf",
+     "label": "Word إلى PDF",
+     "what": "نص مستند DOCX وجداوله"
+    },
+    {
+     "id": "redline",
+     "label": "مقارنة ملفين (Redline)",
+     "what": "الفروق بين نسختين من الملف سطراً بسطر"
+    }
+   ]
+  }
+ ],
+ "libraryTools": [
+  {
+   "id": "scan",
+   "label": "مسح ضوئي",
+   "what": "التقاط مستند بالكاميرا مع قص تلقائي"
+  },
+  {
+   "id": "idcard",
+   "label": "البطاقة المدنية",
+   "what": "الوجهان في صفحة واحدة"
+  },
+  {
+   "id": "imgs",
+   "label": "صور إلى PDF",
+   "what": "اختر صوراً لتُقص وتُجمع"
+  },
+  {
+   "id": "merge",
+   "label": "دمج ملفات",
+   "what": "اختر عدة ملفات PDF لتصبح ملفاً واحداً"
+  },
+  {
+   "id": "split",
+   "label": "تقسيم ملف",
+   "what": "حسب نطاقات الصفحات"
+  },
+  {
+   "id": "compress",
+   "label": "ضغط الحجم",
+   "what": "ملف من المكتبة أو من جهازك"
+  },
+  {
+   "id": "imgtool",
+   "label": "ضغط الصور وتحويلها",
+   "what": "JPG وPNG وWebP"
+  },
+  {
+   "id": "word",
+   "label": "PDF إلى Word",
+   "what": "استخراج النص"
+  },
+  {
+   "id": "toimg",
+   "label": "PDF إلى صور",
+   "what": "PNG أو JPG"
+  },
+  {
+   "id": "filter",
+   "label": "فلاتر الصفحات",
+   "what": "سحري، مستند، رمادي"
+  },
+  {
+   "id": "wm",
+   "label": "علامة مائية",
+   "what": "نص على كل الصفحات"
+  },
+  {
+   "id": "num",
+   "label": "ترقيم الصفحات",
+   "what": "أرقام عربية أو إنجليزية"
+  },
+  {
+   "id": "ai",
+   "label": "المساعد الذكي",
+   "what": "ملخص وأسئلة من الملف"
+  },
+  {
+   "id": "ocr",
+   "label": "التعرّف الضوئي OCR",
+   "what": "استخراج نص الصفحات المصوّرة"
+  },
+  {
+   "id": "batch",
+   "label": "عمليات على عدة ملفات",
+   "what": "دمج، ضغط، تصدير، حماية دفعة واحدة"
+  },
+  {
+   "id": "xlsx",
+   "label": "PDF إلى Excel",
+   "what": "الجداول إلى خلايا"
+  },
+  {
+   "id": "pptx",
+   "label": "PDF إلى PowerPoint",
+   "what": "شريحة لكل صفحة"
+  },
+  {
+   "id": "protect",
+   "label": "حماية بكلمة مرور",
+   "what": "قفل الملف وتحديد الصلاحيات"
+  },
+  {
+   "id": "vault",
+   "label": "المجلد الخاص",
+   "what": "ملفات مشفّرة برمز سري"
+  }
+ ],
+ "radialMenu": [
+  "pen",
+  "marker",
+  "hwrite",
+  "text",
+  "shapes",
+  "lasso",
+  "eraser",
+  "undo",
+  "redo"
+ ],
+ "symbolPalettes": [
+  {
+   "tab": "أساسي",
+   "count": 28
+  },
+  {
+   "tab": "يوناني",
+   "count": 33
+  },
+  {
+   "tab": "علاقات وأسهم",
+   "count": 20
+  },
+  {
+   "tab": "مجموعات ومنطق",
+   "count": 29
+  },
+  {
+   "tab": "دوال وتفاضل",
+   "count": 37
+  },
+  {
+   "tab": "هندسة",
+   "count": 26
+  },
+  {
+   "tab": "فيزياء",
+   "count": 55
+  },
+  {
+   "tab": "كيمياء",
+   "count": 55
+  },
+  {
+   "tab": "العناصر",
+   "count": 118
+  },
+  {
+   "tab": "الثوابت",
+   "count": "constants"
+  }
+ ],
+ "constants": 34,
+ "stamps": 10,
+ "filters": 8,
+ "guideSections": [
+  "البدء والمكتبة",
+  "الأوضاع وشريط الأدوات",
+  "القراءة",
+  "التعليق والتظليل",
+  "تحويل الكتابة اليدوية",
+  "المعادلات والرموز",
+  "الرسم والأشكال",
+  "تعديل شكل بعد رسمه",
+  "المحاور والشبكة",
+  "خط الأعداد",
+  "الجدول",
+  "التحديد والتحريك",
+  "قلم Apple والآيباد",
+  "تحرير PDF",
+  "التعبئة والتوقيع",
+  "القياس",
+  "تنظيم الصفحات",
+  "التعرّف الضوئي على النص",
+  "المساعد الذكي",
+  "الحفظ والمشاركة والتصدير",
+  "المجلد الخاص والمزامنة",
+  "اللغة والمظهر"
+ ],
+ "sheets": [
+  "axesSheet",
+  "backupSheet",
+  "batchSheet",
+  "bgSheet",
+  "clearAnnotsSheet",
+  "closeSheet",
+  "compressSheet",
+  "confirmSheet",
+  "contactSheet",
+  "docInfoSheet",
+  "exportFolderSheet",
+  "folderSheet",
+  "ghSetupSheet",
+  "guideSheet",
+  "historySheet",
+  "imgSheet",
+  "imgToolSheet",
+  "inkTrainSheet",
+  "itemSheet",
+  "labelSheet",
+  "libHelpSheet",
+  "mergeSheet",
+  "moveSheet",
+  "numSheet",
+  "openFontSheet",
+  "openLinkSheet",
+  "openNoteSheet",
+  "openPencilSheet",
+  "openSheet",
+  "openSignSheet",
+  "openStampSheet",
+  "openTextSheet",
+  "pickFolderSheet",
+  "pinSheet",
+  "protectSheet",
+  "redlineSheet",
+  "sectorSheet",
+  "shareAppSheet",
+  "shareReadySheet",
+  "shareSheet",
+  "splitSheet",
+  "stepsSheet",
+  "tableSheet",
+  "textPdfSheet",
+  "toPdfSheet",
+  "voiceSheet",
+  "wmSheet"
+ ],
+ "storageKeys": [
+  "safahat-autosteps",
+  "safahat-bgtol",
+  "safahat-calc",
+  "safahat-crpv",
+  "safahat-favs",
+  "safahat-font",
+  "safahat-font-recent",
+  "safahat-fonts",
+  "safahat-gh",
+  "safahat-hwlang",
+  "safahat-hwmode",
+  "safahat-imgtool",
+  "safahat-ink-user",
+  "safahat-lang",
+  "safahat-language",
+  "safahat-language-style",
+  "safahat-lastbackup",
+  "safahat-lastbackup-n",
+  "safahat-layout",
+  "safahat-lib",
+  "safahat-libfview",
+  "safahat-library",
+  "safahat-libsort",
+  "safahat-libview",
+  "safahat-lvauto2",
+  "safahat-lvoff",
+  "safahat-mathdir",
+  "safahat-mode",
+  "safahat-ocrlang",
+  "safahat-ok",
+  "safahat-pencil",
+  "safahat-pencil-seen",
+  "safahat-props",
+  "safahat-seeded",
+  "safahat-sigs",
+  "safahat-steps",
+  "safahat-steps-say",
+  "safahat-steps-subj",
+  "safahat-style",
+  "safahat-symtab",
+  "safahat-sync",
+  "safahat-sync-auto",
+  "safahat-sync-pulled",
+  "safahat-sync-pushed",
+  "safahat-tbfmt",
+  "safahat-theme",
+  "safahat-tip-tapedit"
+ ],
+ "databases": [
+  "safahat-fonts@v1",
+  "safahat-lib@v1",
+  "safahat-library@v1"
+ ]
+}

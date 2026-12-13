@@ -1,6 +1,6 @@
-# Regression results (2026-12-13 04:29 UTC)
+# Regression results (2026-12-13 05:50 UTC)
 
-PASS: 38 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
+PASS: 41 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 
 | # | Group | Check | Status | Detail |
 |---|---|---|---|---|
@@ -25,12 +25,12 @@ PASS: 38 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 | 19 | pdf | export to text (.txt) | PASS | 2551 chars |
 | 20 | pdf | export to Excel (.xlsx), offline library | PASS | 12 parts |
 | 21 | pdf | export to PowerPoint (.pptx), offline library | PASS | 50 parts |
-| 22 | pdf | compress keeps a valid PDF with all pages | PASS | 218104 -> 81876 bytes, 3 pages |
+| 22 | pdf | compress keeps a valid PDF with all pages | PASS | 218103 -> 81876 bytes, 3 pages |
 | 23 | pdf | print: pages are prepared and the print dialog is called | PASS | 3 page images sent to print |
 | 24 | i18n | English: user guide fully in English | PASS | 0 sections with Arabic; first: Getting started and the library |
 | 25 | i18n | English: no Arabic left in main screens and sheets | PASS | {} |
 | 26 | security | saved GitHub token is never written back into the page | PASS | •••• fXYZ — اتركه فارغاً للإبقاء على الرمز المحفوظ |
-| 27 | security | backup file does not contain the GitHub token or the API key | PASS | 128772 bytes, 8 entries, token inside: False, key inside: False |
+| 27 | security | backup file does not contain the GitHub token or the API key | PASS | 128769 bytes, 8 entries, token inside: False, key inside: False |
 | 28 | security | saved PDF does not contain the GitHub token or the API key | PASS | [False, False] |
 | 29 | ocr | offline OCR reads digits and math symbols (numbers, %, /, =, -, decimals) | PASS | digits+symbols match 1.000; direction marks left: False |
 | 30 | geometry | angle-measure labels sit inside the angle and never touch either arm (10°–170°, any turn) | PASS | 270 cases, 0 touching  |
@@ -40,5 +40,8 @@ PASS: 38 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 | 34 | brand | app ids, names, storage keys and databases unchanged from build 22 | PASS | appId com.hameedalajja.safahat; storage keys kept 47/47; databases ['safahat-fonts', 'safahat-lib', 'safahat-library']; lost [] |
 | 35 | brand | icon and splash files: right sizes, opaque where stores require it, transparent layers where needed | PASS | 10 files + 5 themed-icon layers + 4 manifest icons; problems: [] |
 | 36 | brand | new identity in the app: navy chrome, gold save button, brand icon, opening screen (light and dark) | PASS | ["#0a1640", "#d9a441", "url(\"data:image/png;base64,iVB", "rgb(217, 164, 65)", "#0a1640"] |
-| 37 | core | no JavaScript errors on the main page | PASS |  |
-| 38 | core | no outside requests (offline) | PASS |  |
+| 37 | ink | pen strokes are never lost: system-cancelled stroke, slow small letter, small toothy handwriting next to a dot; real scribble still erases | PASS | {"cancelled_stroke_kept": 1, "slow_small_letter_kept": 1, "options_circle_opened": false, "small_teeth_and_dot_kept": "2/2", "real_scribble_erased_word": true} |
+| 38 | ink | on-device pen measurement: starts, records pen events, reports, stops | PASS | 12 result rows; first: ['مدة القياس\t١٫٥ ث، ٣ ضربة قلم', 'أحداث القلم في الثانية أثناء الكتابة\t١٣٠'] |
+| 39 | parity | zero feature loss: every mode, tool, catalogue tool, library tool, dialog, palette, storage key and database of build 22 is still there | PASS | 317 build-22 items checked; missing: [] |
+| 40 | core | no JavaScript errors on the main page | PASS |  |
+| 41 | core | no outside requests (offline) | PASS |  |

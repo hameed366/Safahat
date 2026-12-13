@@ -1,0 +1,320 @@
+{
+ "when": "2026-12-13T05:37:12Z",
+ "engine": "Chromium (Playwright), pen input through CDP Input.dispatchMouseEvent(pointerType=pen)",
+ "cpu_throttle": 1,
+ "device_pixel_ratio": 2.0,
+ "runs": [
+  {
+   "handler_ms": {
+    "p50": 0,
+    "p95": 0.1,
+    "max": 1,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 9.3,
+    "p95": 16.6,
+    "max": 31.9
+   },
+   "frames": {
+    "n": 1211,
+    "p95": 16.7,
+    "max": 33.4,
+    "over33": 1
+   },
+   "longtasks": {
+    "n": 0,
+    "max": 0,
+    "total": 0
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 11.2,
+     "p95": 16.4,
+     "max": 33.7
+    },
+    "frames": {
+     "n": 400,
+     "p95": 16.8,
+     "max": 49.9,
+     "over33": 1
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 0,
+    "slow_small_kept": 0,
+    "radial_opened_on_slow_letter": true,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "0/2"
+   },
+   "existing_strokes": 0,
+   "errors": [],
+   "site": "site-base",
+   "case": "empty page, 3-page PDF"
+  },
+  {
+   "handler_ms": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "max": 0.5,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 10.7,
+    "p95": 16.7,
+    "max": 72.6
+   },
+   "frames": {
+    "n": 1297,
+    "p95": 16.8,
+    "max": 50,
+    "over33": 20
+   },
+   "longtasks": {
+    "n": 0,
+    "max": 0,
+    "total": 0
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 13.2,
+     "p95": 16.5,
+     "max": 33
+    },
+    "frames": {
+     "n": 407,
+     "p95": 16.8,
+     "max": 33.3,
+     "over33": 0
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 0,
+    "slow_small_kept": 0,
+    "radial_opened_on_slow_letter": true,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "0/2"
+   },
+   "existing_strokes": 600,
+   "errors": [],
+   "site": "site-base",
+   "case": "600 strokes on the page"
+  },
+  {
+   "handler_ms": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "max": 1.9,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 10.9,
+    "p95": 17,
+    "max": 31.7
+   },
+   "frames": {
+    "n": 1334,
+    "p95": 33.3,
+    "max": 66.7,
+    "over33": 25
+   },
+   "longtasks": {
+    "n": 0,
+    "max": 0,
+    "total": 0
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 11.5,
+     "p95": 15.6,
+     "max": 41.3
+    },
+    "frames": {
+     "n": 418,
+     "p95": 33.3,
+     "max": 66.7,
+     "over33": 18
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 0,
+    "slow_small_kept": 0,
+    "radial_opened_on_slow_letter": true,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "0/2"
+   },
+   "existing_strokes": 600,
+   "errors": [],
+   "site": "site-base",
+   "case": "600 strokes, 300-page PDF"
+  },
+  {
+   "handler_ms": {
+    "p50": 0.1,
+    "p95": 0.2,
+    "max": 1.2,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 9.8,
+    "p95": 15.9,
+    "max": 40.7
+   },
+   "frames": {
+    "n": 1382,
+    "p95": 16.8,
+    "max": 50.1,
+    "over33": 7
+   },
+   "longtasks": {
+    "n": 0,
+    "max": 0,
+    "total": 0
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 10.7,
+     "p95": 16,
+     "max": 17.4
+    },
+    "frames": {
+     "n": 370,
+     "p95": 16.8,
+     "max": 33.4,
+     "over33": 1
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 1,
+    "slow_small_kept": 1,
+    "radial_opened_on_slow_letter": false,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "2/2"
+   },
+   "existing_strokes": 0,
+   "errors": [],
+   "site": "site",
+   "case": "empty page, 3-page PDF"
+  },
+  {
+   "handler_ms": {
+    "p50": 0.1,
+    "p95": 0.1,
+    "max": 0.8,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 10.6,
+    "p95": 15.8,
+    "max": 28.7
+   },
+   "frames": {
+    "n": 1355,
+    "p95": 16.8,
+    "max": 33.4,
+    "over33": 1
+   },
+   "longtasks": {
+    "n": 0,
+    "max": 0,
+    "total": 0
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 8.3,
+     "p95": 16.5,
+     "max": 20
+    },
+    "frames": {
+     "n": 297,
+     "p95": 16.8,
+     "max": 16.8,
+     "over33": 0
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 1,
+    "slow_small_kept": 1,
+    "radial_opened_on_slow_letter": false,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "2/2"
+   },
+   "existing_strokes": 600,
+   "errors": [],
+   "site": "site",
+   "case": "600 strokes on the page"
+  },
+  {
+   "handler_ms": {
+    "p50": 0,
+    "p95": 0.1,
+    "max": 0.5,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 10.5,
+    "p95": 16.9,
+    "max": 30.3
+   },
+   "frames": {
+    "n": 1286,
+    "p95": 16.8,
+    "max": 49.9,
+    "over33": 4
+   },
+   "longtasks": {
+    "n": 0,
+    "max": 0,
+    "total": 0
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 10.6,
+     "p95": 16.7,
+     "max": 32.8
+    },
+    "frames": {
+     "n": 420,
+     "p95": 16.8,
+     "max": 33.4,
+     "over33": 6
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 1,
+    "slow_small_kept": 1,
+    "radial_opened_on_slow_letter": false,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "2/2"
+   },
+   "existing_strokes": 600,
+   "errors": [],
+   "site": "site",
+   "case": "600 strokes, 300-page PDF"
+  }
+ ]
+}

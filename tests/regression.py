@@ -6,6 +6,12 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'tests', 'site'); OUTD = os.path.join(ROOT, 'tests', 'results'); os.makedirs(OUTD, exist_ok=True)
 PORT = 8833; BASE = f'http://localhost:{PORT}/'
+def port_free():
+    # a test server left running from an earlier run would serve the wrong build: refuse to start instead
+    import socket; s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try: s.bind(('127.0.0.1', PORT)); return True
+    except OSError: raise SystemExit(f'port {PORT} is already in use: stop the old test server first')
+    finally: s.close()
 R = []
 def rec(group, name, status, detail=''):
     R.append({'group': group, 'name': name, 'status': status, 'detail': str(detail)[:300]})
@@ -129,7 +135,7 @@ async def t_idb(c):
 
 async def main():
     import subprocess
-    srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=SITE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    port_free(); srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=SITE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     c = Ctx(); c.pdf3 = os.path.join(SITE, 'qa-3.pdf'); make_pdf(c.pdf3)
     c.pdf300 = os.path.join(SITE, 'qa-300.pdf')
@@ -154,7 +160,7 @@ async def main():
             rec('core', 'no outside requests (offline)', 'PASS' if not c.m.outside else 'FAIL', ', '.join(sorted(set(u.split('/')[2] for u in c.m.outside)))[:200])
             await b.close()
     finally:
-        srv.terminate()
+        srv.terminate(); srv.wait()
     cnt = {s: sum(r['status'] == s for r in R) for s in ['PASS', 'FAIL', 'UNTESTED', 'BLOCKED']}
     json.dump({'when': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'counts': cnt, 'results': R}, open(os.path.join(OUTD, 'regression.json'), 'w'), ensure_ascii=False, indent=1)
     with open(os.path.join(OUTD, 'regression.md'), 'w', encoding='utf8') as f:

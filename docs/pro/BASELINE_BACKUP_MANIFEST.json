@@ -1,0 +1,44 @@
+{
+ "generated": "2026-12-13",
+ "baseline": {
+  "name": "Build 22",
+  "source_commit": "c49ad73",
+  "main_commit": "7be7dcdded360ebac6a28a4af50c4cbcb7bdf3bf",
+  "main_date": "2026-11-22T21:52:08Z",
+  "builds": {
+   "android": "https://github.com/hameed366/Safahat/actions/runs/45074445577",
+   "ios": "https://github.com/hameed366/Safahat/actions/runs/45074445634",
+   "web": "https://github.com/hameed366/Safahat/actions/runs/45074444880"
+  },
+  "src_safahat_html_sha256": "9e2d2184dc3fdd903c0f9dac0c1c77afc545325429f54a31bef7c82708792dc0"
+ },
+ "git_backups": {
+  "backup-baseline-22": "7be7dcdded360ebac6a28a4af50c4cbcb7bdf3bf",
+  "backup-pre-pro-2026-11-15": "746bdcf377d2544b692fe034784365ce8967da61",
+  "backup-before-brand-2026-12-13": "cb0593ab6542b1904740fc31b635ba59ac725f09"
+ },
+ "development_branch": "safahat-pro-dev",
+ "offline_backup_package": {
+  "where": "claude.ai Project «SAFAHAT PRO» (Project files)",
+  "SAFAHAT-PRO-BASELINE.zip_sha256": "be1b83516a0caffdfec33e3ef9805342c023b813bbb55ca54e9d0fbe690e198b",
+  "parts": {
+   "SAFAHAT-PRO-BASELINE.part1.zip": "899af76958f25632eb568244753e102e5adf210ce0d67759c8d58df881700f07",
+   "SAFAHAT-PRO-BASELINE.part2.zip": "03db4d4e2cad79faacce63a0fac201c1a971077898327ae731966ff3082961f5",
+   "SAFAHAT-PRO-BASELINE.part3.zip": "f811ac3ab8ab56a90bf2ae8ef26a1266167fa0eb6142cf9e4b562768f985ecfd"
+  },
+  "contains": "source at 7be7dcd, full git history bundle, engine hashes, QA scripts (see PROJECT_HANDOVER §14)"
+ },
+ "restore": [
+  "git checkout backup-baseline-22   # code exactly as build 22",
+  "or: verify parts with sha256sum, unzip, git clone git/safahat-history.bundle"
+ ],
+ "engine": {
+  "name": "HAMEED MATH AI ENGINE",
+  "plugin": "hameed-math",
+  "version": "2.3.0",
+  "skills": 21,
+  "files_hashed_in_baseline": 140,
+  "numbered_rules_found_in_SKILL_md": 111,
+  "reference_commit_8e711c9": "NOT VERIFIABLE here: the installed plugin is not a git checkout; version and skill count match"
+ }
+}

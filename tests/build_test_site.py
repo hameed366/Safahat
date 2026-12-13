@@ -4,7 +4,7 @@ Adds a test hook (window.__t) only to tests/site/index-qa.html; tests/site/index
 Usage: python3 tests/build_test_site.py [--check]   (--check: prove the build of the baseline equals app/index.html)"""
 import re, shutil, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP, OUT = os.path.join(ROOT, 'app'), os.path.join(ROOT, 'tests', 'site')
+APP, OUT = os.path.join(ROOT, 'app'), os.environ.get('SAFAHAT_SITE_OUT') or os.path.join(ROOT, 'tests', 'site')
 LIBS = {'pdf.js/3.11.174/pdf.min.js': 'pdf.min.js', 'pdf.js/3.11.174/pdf.worker.min.js': 'pdf.worker.min.js',
         'pdf-lib/1.17.1/pdf-lib.min.js': 'pdf-lib.min.js', 'jszip/3.10.1/jszip.min.js': 'jszip.min.js',
         'xlsx/0.18.5/xlsx.full.min.js': 'xlsx.full.min.js', 'pptxgenjs/3.12.0/pptxgen.bundle.js': 'pptxgen.bundle.js'}
@@ -25,13 +25,13 @@ def hook(html):
     names = {'S': 'S', 'setTab': 'setTab', 'setTool': 'setTool', 'guideSheet': 'guideSheet', 'closeSheet': 'closeSheet', 'buildPdf': 'buildPdf',
              'setAppLanguage': 'setAppLanguage', 'undo': 'doUndo', 'pdfjs': 'pdfjs', 'drawA': 'drawA', 'langTranslate': 'langTranslate',
              'runLocalOcr': 'runLocalOcr', 'nlGet': 'nlGet', 'nlFmt': 'nlFmt', 'tblWrap': 'tblWrap', 'compressBytes': 'compressBytes', 'byId': 'byId',
-             'openSheet': 'openSheet', 'itemSheet': 'itemSheet', 'tableSheet': 'tableSheet', 'mathLayout': 'mathLayout', 'secretGet': 'secretGet', 'secretSet': 'secretSet', 'signNum': 'signNum', 'nlNum': 'nlNum', 'runTool': 'runTool', 'printDoc': 'printDoc', 'saveFile': 'saveFile', 'pageText': 'pageText', 'compressBytes2': 'compressBytes', 'ocrClean': 'ocrClean', 'angLabDist': 'angLabDist', 'boxExt': 'boxExt', 'drawResult': 'drawResult', 'SYM_TABS': 'SYM_TABS', 'mParse': 'mParse', 'ghSetupSheet': 'ghSetupSheet', 'buildBackupZip': 'buildBackupZip'}
+             'openSheet': 'openSheet', 'itemSheet': 'itemSheet', 'tableSheet': 'tableSheet', 'mathLayout': 'mathLayout', 'secretGet': 'secretGet', 'secretSet': 'secretSet', 'signNum': 'signNum', 'nlNum': 'nlNum', 'runTool': 'runTool', 'printDoc': 'printDoc', 'saveFile': 'saveFile', 'pageText': 'pageText', 'compressBytes2': 'compressBytes', 'ocrClean': 'ocrClean', 'angLabDist': 'angLabDist', 'boxExt': 'boxExt', 'drawResult': 'drawResult', 'SYM_TABS': 'SYM_TABS', 'drawOverlay': 'drawOverlay', 'saveProject': 'saveProject', 'views': 'views', 'mParse': 'mParse', 'ghSetupSheet': 'ghSetupSheet', 'buildBackupZip': 'buildBackupZip'}
     h = '\ntry{window.__t={' + ','.join(f'get {a}(){{return typeof {b}!=="undefined"?{b}:undefined}}' for a, b in names.items()) + '};}catch(e){}\n'
     return html[:i] + body[:k] + h + body[k:] + html[j:]
 def main():
     app_html = open(os.path.join(APP, 'index.html'), encoding='utf8').read()
     head, tail = split_app(app_html)
-    src = open(os.path.join(ROOT, 'src', 'safahat.html'), encoding='utf8').read()
+    src = open(os.environ.get('SAFAHAT_SRC') or os.path.join(ROOT, 'src', 'safahat.html'), encoding='utf8').read()
     page = head + transform(src, app_html) + '\n' + tail
     if '--check' in sys.argv:
         print('baseline build identical to app/index.html:', page == app_html); return

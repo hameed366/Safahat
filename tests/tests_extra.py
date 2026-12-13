@@ -252,3 +252,54 @@ async def t_brand_ui(c):
       return [cs.getPropertyValue('--chrome').trim(),cs.getPropertyValue('--gold').trim(),bi.slice(0,30),pb,document.querySelector('meta[name=theme-color]').content]})()""")
     ok = r[0] == '#0a1640' and r[1] == '#d9a441' and r[2].startswith('url("data:image/png') and r[3] == 'rgb(217, 164, 65)' and r[4] == '#0a1640'
     return ok, json.dumps(r)
+
+# ---------------------------------------------------------------- Apple Pencil path (P0): no stroke may be lost
+@test('ink', 'pen strokes are never lost: system-cancelled stroke, slow small letter, small toothy handwriting next to a dot; real scribble still erases')
+async def t_ink_loss(c):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ink_loss', os.path.join(os.path.dirname(__file__), 'ink_loss.py')); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    r = await c.m.evaluate(mod.JS)
+    ok = r['cancelled_stroke_kept'] == 1 and r['slow_small_letter_kept'] == 1 and not r['options_circle_opened'] and r['small_teeth_and_dot_kept'] == '2/2' and r['real_scribble_erased_word']
+    return ok, json.dumps(r, ensure_ascii=False)
+
+@test('ink', 'on-device pen measurement: starts, records pen events, reports, stops')
+async def t_inkd(c):
+    m = c.m
+    await m.evaluate("__t.setTab('draw');__t.setTool('pen')"); await m.wait_for_timeout(200)
+    btn = m.locator('#pset')
+    if not await btn.count(): return ('UNTESTED', 'Apple Pencil settings button not shown in this layout')
+    await btn.first.click(); await m.wait_for_timeout(300); await m.click('#inkdGo'); await m.wait_for_timeout(300)
+    B = await c.helpers['bb'](m); cdp = await m.context.new_cdp_session(m)
+    for k in range(3):
+        y = B['y'] + B['height'] * (.3 + k * .05)
+        await cdp.send('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': B['x'] + 100, 'y': y, 'button': 'left', 'buttons': 1, 'clickCount': 1, 'pointerType': 'pen', 'force': .5})
+        for i in range(20):
+            await cdp.send('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': B['x'] + 100 + i * 4, 'y': y, 'button': 'left', 'buttons': 1, 'pointerType': 'pen', 'force': .5}); await asyncio.sleep(.005)
+        await cdp.send('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': B['x'] + 180, 'y': y, 'button': 'left', 'buttons': 0, 'clickCount': 1, 'pointerType': 'pen'})
+    await btn.first.click(); await m.wait_for_timeout(300); await m.click('#inkdGo'); await m.wait_for_timeout(300)
+    txt = await m.evaluate("(document.querySelector('.inkd')||{}).innerText||''"); rows = txt.count('\n') + 1 if txt else 0
+    await m.evaluate("__t.closeSheet()")
+    return rows >= 10 and '٣' in txt, f'{rows} result rows; first: {txt.splitlines()[:2]}'
+
+@test('parity', 'zero feature loss: every mode, tool, catalogue tool, library tool, dialog, palette, storage key and database of build 22 is still there')
+async def t_parity(c):
+    import subprocess
+    ROOTD = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    old = subprocess.run(['git', '-C', ROOTD, 'show', 'backup-baseline-22:src/safahat.html'], capture_output=True, text=True).stdout
+    tmp = os.path.join(c.site, '..', 'results', 'b22.html'); open(tmp, 'w', encoding='utf8').write(old)
+    def reg(src, out):
+        subprocess.run(['node', os.path.join(ROOTD, 'tests', 'feature_registry.mjs'), src, out], check=True, capture_output=True); return json.load(open(out, encoding='utf8'))
+    a = reg(tmp, os.path.join(c.site, '..', 'results', 'reg-b22.json')); b = reg(os.path.join(ROOTD, 'src', 'safahat.html'), os.path.join(c.site, '..', 'results', 'reg-now.json'))
+    os.remove(tmp)
+    lost = []
+    sets = lambda r: {'mode': {m['id'] for m in r['modes']}, 'modeTool': {m['id'] + '/' + t for m in r['modes'] for t in m['tools']}, 'tool': {t['id'] for t in r['tools']},
+                      'catalogue': {i['id'] for g in r['toolsCatalogue'] for i in g['items']}, 'library': {t['id'] for t in r['libraryTools']}, 'sheet': set(r['sheets']),
+                      'palette': {p['tab'] for p in r['symbolPalettes']}, 'key': set(r['storageKeys']), 'db': set(r['databases']), 'radial': set(r['radialMenu'])}
+    A, Bn = sets(a), sets(b)
+    for k in A: lost += [f'{k}:{x}' for x in sorted(A[k] - Bn[k])]
+    for p in a['symbolPalettes']:
+        q = next((x for x in b['symbolPalettes'] if x['tab'] == p['tab']), None)
+        if q and isinstance(p['count'], int) and q['count'] < p['count']: lost.append(f"palette-size:{p['tab']}")
+    if b['constants'] < a['constants']: lost.append('constants')
+    n = sum(len(v) for v in A.values())
+    return not lost, f'{n} build-22 items checked; missing: {lost[:8]}'

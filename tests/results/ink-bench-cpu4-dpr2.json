@@ -1,0 +1,112 @@
+{
+ "when": "2026-12-13T05:41:15Z",
+ "engine": "Chromium (Playwright), pen input through CDP Input.dispatchMouseEvent(pointerType=pen)",
+ "cpu_throttle": 4,
+ "device_pixel_ratio": 2.0,
+ "runs": [
+  {
+   "handler_ms": {
+    "p50": 0.1,
+    "p95": 1.1,
+    "max": 2.6,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 55.5,
+    "p95": 128,
+    "max": 168.7
+   },
+   "frames": {
+    "n": 1100,
+    "p95": 116.6,
+    "max": 316.7,
+    "over33": 974
+   },
+   "longtasks": {
+    "n": 118,
+    "max": 123,
+    "total": 9017
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 52.3,
+     "p95": 68.3,
+     "max": 220
+    },
+    "frames": {
+     "n": 405,
+     "p95": 83.3,
+     "max": 316.6,
+     "over33": 375
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 0,
+    "slow_small_kept": 0,
+    "radial_opened_on_slow_letter": true,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "0/2"
+   },
+   "existing_strokes": 600,
+   "errors": [],
+   "site": "site-base",
+   "case": "600 strokes on the page"
+  },
+  {
+   "handler_ms": {
+    "p50": 0.1,
+    "p95": 1.1,
+    "max": 3.7,
+    "n": 960
+   },
+   "latency_ms": {
+    "p50": 49.9,
+    "p95": 67.5,
+    "max": 117.3
+   },
+   "frames": {
+    "n": 1152,
+    "p95": 83.4,
+    "max": 216.6,
+    "over33": 936
+   },
+   "longtasks": {
+    "n": 51,
+    "max": 127,
+    "total": 3627
+   },
+   "long_stroke_400": {
+    "latency_ms": {
+     "p50": 50.8,
+     "p95": 66.7,
+     "max": 98
+    },
+    "frames": {
+     "n": 411,
+     "p95": 83.3,
+     "max": 150,
+     "over33": 371
+    }
+   },
+   "strokes": {
+    "written": 24,
+    "kept": 24,
+    "cancelled_kept": 1,
+    "slow_small_kept": 1,
+    "radial_opened_on_slow_letter": false,
+    "dots_written": 10,
+    "dots_kept": 10,
+    "teeth_word_and_dot_kept": "2/2",
+    "small_teeth_and_dot_kept": "2/2"
+   },
+   "existing_strokes": 600,
+   "errors": [],
+   "site": "site",
+   "case": "600 strokes on the page"
+  }
+ ]
+}

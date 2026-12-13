@@ -1,0 +1,18 @@
+{
+ "site-base": {
+  "cancelled_stroke_kept": 0,
+  "slow_small_letter_kept": 0,
+  "options_circle_opened": true,
+  "small_teeth_and_dot_kept": "0/2",
+  "real_scribble_erased_word": true,
+  "errors": []
+ },
+ "site": {
+  "cancelled_stroke_kept": 1,
+  "slow_small_letter_kept": 1,
+  "options_circle_opened": false,
+  "small_teeth_and_dot_kept": "2/2",
+  "real_scribble_erased_word": true,
+  "errors": []
+ }
+}
