@@ -25,7 +25,7 @@ def hook(html):
     names = {'S': 'S', 'setTab': 'setTab', 'setTool': 'setTool', 'guideSheet': 'guideSheet', 'closeSheet': 'closeSheet', 'buildPdf': 'buildPdf',
              'setAppLanguage': 'setAppLanguage', 'undo': 'doUndo', 'pdfjs': 'pdfjs', 'drawA': 'drawA', 'langTranslate': 'langTranslate',
              'runLocalOcr': 'runLocalOcr', 'nlGet': 'nlGet', 'nlFmt': 'nlFmt', 'tblWrap': 'tblWrap', 'compressBytes': 'compressBytes', 'byId': 'byId',
-             'openSheet': 'openSheet', 'itemSheet': 'itemSheet', 'tableSheet': 'tableSheet', 'mathLayout': 'mathLayout', 'secretGet': 'secretGet', 'secretSet': 'secretSet', 'signNum': 'signNum', 'nlNum': 'nlNum', 'runTool': 'runTool', 'printDoc': 'printDoc', 'saveFile': 'saveFile', 'pageText': 'pageText', 'compressBytes2': 'compressBytes', 'ghSetupSheet': 'ghSetupSheet', 'buildBackupZip': 'buildBackupZip'}
+             'openSheet': 'openSheet', 'itemSheet': 'itemSheet', 'tableSheet': 'tableSheet', 'mathLayout': 'mathLayout', 'secretGet': 'secretGet', 'secretSet': 'secretSet', 'signNum': 'signNum', 'nlNum': 'nlNum', 'runTool': 'runTool', 'printDoc': 'printDoc', 'saveFile': 'saveFile', 'pageText': 'pageText', 'compressBytes2': 'compressBytes', 'ocrClean': 'ocrClean', 'angLabDist': 'angLabDist', 'boxExt': 'boxExt', 'ghSetupSheet': 'ghSetupSheet', 'buildBackupZip': 'buildBackupZip'}
     h = '\ntry{window.__t={' + ','.join(f'get {a}(){{return typeof {b}!=="undefined"?{b}:undefined}}' for a, b in names.items()) + '};}catch(e){}\n'
     return html[:i] + body[:k] + h + body[k:] + html[j:]
 def main():

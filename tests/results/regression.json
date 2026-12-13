@@ -1,7 +1,7 @@
 {
- "when": "2026-12-13T03:38:27Z",
+ "when": "2026-12-13T03:42:06Z",
  "counts": {
-  "PASS": 30,
+  "PASS": 32,
   "FAIL": 0,
   "UNTESTED": 0,
   "BLOCKED": 0
@@ -77,7 +77,7 @@
    "group": "export",
    "name": "save PDF with annotations and reopen",
    "status": "PASS",
-   "detail": "49838 bytes 3 pages"
+   "detail": "49837 bytes 3 pages"
   },
   {
    "group": "i18n",
@@ -137,7 +137,7 @@
    "group": "pdf",
    "name": "compress keeps a valid PDF with all pages",
    "status": "PASS",
-   "detail": "218103 -> 81875 bytes, 3 pages"
+   "detail": "218104 -> 81876 bytes, 3 pages"
   },
   {
    "group": "pdf",
@@ -167,13 +167,25 @@
    "group": "security",
    "name": "backup file does not contain the GitHub token or the API key",
    "status": "PASS",
-   "detail": "128770 bytes, 8 entries, token inside: False, key inside: False"
+   "detail": "128768 bytes, 8 entries, token inside: False, key inside: False"
   },
   {
    "group": "security",
    "name": "saved PDF does not contain the GitHub token or the API key",
    "status": "PASS",
    "detail": "[False, False]"
+  },
+  {
+   "group": "ocr",
+   "name": "offline OCR reads digits and math symbols (numbers, %, /, =, -, decimals)",
+   "status": "PASS",
+   "detail": "digits+symbols match 1.000; direction marks left: False"
+  },
+  {
+   "group": "geometry",
+   "name": "angle-measure labels sit inside the angle and never touch either arm (10°–170°, any turn)",
+   "status": "PASS",
+   "detail": "270 cases, 0 touching "
   },
   {
    "group": "core",

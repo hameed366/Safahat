@@ -148,3 +148,36 @@ async def t_pdf_secrets(c):
     r = await m.evaluate(f"""(async()=>{{const b=await __t.buildPdf({{}});const s=new TextDecoder('latin1').decode(b);return [s.includes('{FAKE_GH}'),s.includes('{FAKE_AI}')]}})()""")
     await m.evaluate("localStorage.removeItem('safahat-gh');localStorage.removeItem('safahat-api-key')")
     return not r[0] and not r[1], str(r)
+
+# ---------------------------------------------------------------- OCR (offline engine bundled with the app)
+OCR_LINES = ['Invoice 2026-12-13 total 3,456.75 KWD', '15% of 240 is 36', '1/2 + 3/4 = 5/4',
+             'Room 108, Grade 9, Score 87/100', 'y = -4x + 19, x = 0.25', 'Phone 2245 6789 ext. 301']
+@test('ocr', 'offline OCR reads digits and math symbols (numbers, %, /, =, -, decimals)')
+async def t_ocr_digits(c):
+    import re, difflib
+    from reportlab.pdfgen import canvas
+    pdf = os.path.join(c.site, 'qa-ocr.pdf'); cv = canvas.Canvas(pdf); y = 760
+    for l in OCR_LINES: cv.setFont('Helvetica', 11); cv.drawString(72, y, l); y -= 26
+    cv.save()
+    m = await c.helpers['open_app'](c.b)
+    try:
+        await c.helpers['load_pdf'](m, pdf)
+        got = await m.evaluate("(async()=>{await __t.runLocalOcr([0],{enh:true,tab:false,lang:'ara+eng'});return __t.S.pages[0].ocr})()")
+    finally:
+        await m.close()
+    ref = '\n'.join(OCR_LINES); sym = lambda t: re.sub(r'[^0-9+\-=/%.,]', '', t)
+    r = difflib.SequenceMatcher(None, sym(ref), sym(got)).ratio()
+    marks = bool(re.search('[‎‏]', got))
+    return r >= 0.97 and '2026' in got and not marks, f'digits+symbols match {r:.3f}; direction marks left: {marks}'
+
+# ---------------------------------------------------------------- geometry labels
+@test('geometry', 'angle-measure labels sit inside the angle and never touch either arm (10°–170°, any turn)')
+async def t_anglab(c):
+    r = await c.m.evaluate("""(()=>{let bad=[],n=0;
+      // does the axis-aligned box (centre x,y; w×h) touch the ray from the origin at angle t?
+      const hits=(x,y,w,h,t)=>{const dx=Math.cos(t),dy=Math.sin(t);for(let s=0;s<=4000;s+=0.5){const px=dx*s,py=dy*s;if(Math.abs(px-x)<=w/2&&Math.abs(py-y)<=h/2)return true;}return false;};
+      for(const deg of [10,20,35,45,60,90,120,150,170])for(const a1 of [0,0.7,2.1,3.5,5.2])for(const sg of [1,-1])for(const [w,h] of [[30,18],[60,20],[90,24]]){
+        const d=sg*deg*Math.PI/180,r=__t.angLabDist(a1,d,w,h,4),am=a1+d/2,x=Math.cos(am)*r,y=Math.sin(am)*r;n++;
+        if(hits(x,y,w,h,a1)||hits(x,y,w,h,a1+d))bad.push([deg,a1,sg,w]);}
+      return [n,bad.length,bad.slice(0,3)]})()""")
+    return r[1] == 0, f'{r[0]} cases, {r[1]} touching {r[2] if r[1] else ""}'

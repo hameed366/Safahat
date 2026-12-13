@@ -1672,7 +1672,8 @@ function drawA(c,a,W,H){
       c.beginPath();c.arc(cx,cy,Math.max(2.5,lw*1.6),0,Math.PI*2);c.fill();
       if(a.lbl!==0){const ra=Math.min(R*.2,W*.05),mid=th+dir*Math.min(360,ang)*Math.PI/360,fs=Math.max(10,Math.min(R*.15,W*.034));
         c.lineWidth=Math.max(1,lw*.7);c.beginPath();c.arc(cx,cy,ra,th,th2,dir<0);c.stroke();
-        c.font=`600 ${fs}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.direction='rtl';const t=ar(Math.round(ang*10)/10)+'°',rr=Math.max(ra+fs*.9,Math.min(R*.55,ra+fs*2));c.fillText(t,cx+Math.cos(mid)*rr,cy+Math.sin(mid)*rr);}
+        c.font=`600 ${fs}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.direction='rtl';const t=ar(Math.round(ang*10)/10)+'°',sw=Math.min(360,ang)*Math.PI/180*dir,tw=c.measureText(t).width;
+        const rr=Math.max(ra+boxExt(tw,fs,Math.cos(mid),Math.sin(mid))+fs*.2,ang<360?angLabDist(th,sw,tw,fs,fs*.25):0);c.fillText(t,cx+Math.cos(mid)*rr,cy+Math.sin(mid)*rr);}
       break;}
     case 'darrow':{c.strokeStyle=a.color;c.fillStyle=a.color;c.lineWidth=a.w*W;const x1=X(pts[0][0]),y1=Y(pts[0][1]),x2=X(pts[1][0]),y2=Y(pts[1][1]);
       c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const L=Math.max(a.w*W*4.5,10);
@@ -2200,30 +2201,41 @@ const MPOLY=['mperim','marea','mangle'],MK={mdist:'dist',mperim:'perim',marea:'a
 const MUNITS={mm:'مم',cm:'سم',m:'م',km:'كم'};
 function mprops(p){const d=dims(p),M=S.props.measure;return {color:M.color,w:M.w||.0024,unit:M.unit||'cm',k:+M.k||1,pg:[d.w*2.54/72,d.h*2.54/72]};}
 function mFmt(v){const r=Math.abs(v)>=100?Math.round(v*10)/10:Math.round(v*100)/100;return (r<0?'-':'')+ar(String(Math.abs(r)).replace('.','٫'));}
+// labels never sit on a line: how far along direction (ux,uy) a box w×h must go from a point to clear it,
+// and how far along an angle's bisector it must go to clear both arms (inside the angle, near its vertex)
+function boxExt(w,h,ux,uy){return w/2*Math.abs(ux)+h/2*Math.abs(uy);}
+function angLabDist(a1,d,w,h,gap){const am=a1+d/2,ux=Math.cos(am),uy=Math.sin(am),hf=Math.abs(d)/2;let r=boxExt(w,h,ux,uy)+gap;
+  if(hf<Math.PI/2-1e-6){const sn=Math.max(.05,Math.sin(hf));for(const t of [a1,a1+d]){const nx=-Math.sin(t),ny=Math.cos(t);r=Math.max(r,(boxExt(w,h,nx,ny)+gap)/sn);}}
+  return r;}
 function mDraw(c,a,W,H){const P=a.pts.map(([x,y])=>[x*W,y*H]),cm=([x1,y1],[x2,y2])=>Math.hypot((x2-x1)*a.pg[0],(y2-y1)*a.pg[1])*a.k,u=MUNITS[a.unit]||'سم';
   const lw=Math.max(1.2,(a.w||.0024)*W),fs=Math.max(10,W*.017);c.strokeStyle=a.color;c.fillStyle=a.color;c.lineWidth=lw;c.setLineDash([]);
   const lab=(x,y,t,sup)=>{c.save();c.font=`700 ${fs}px ${FONT}`;c.direction='rtl';c.textAlign='center';c.textBaseline='middle';const tw=c.measureText(t).width,sw=sup?fs*.5:0,pw=tw+sw+fs*.7,ph=fs*1.45;
     c.fillStyle='rgba(255,255,255,.92)';roundRect(c,x-pw/2,y-ph/2,pw,ph,ph*.32);c.fill();c.strokeStyle=a.color;c.lineWidth=1;c.stroke();c.fillStyle=a.color;c.fillText(t,x+sw/2,y+fs*.04);
     if(sup){c.font=`700 ${fs*.6}px ${FONT}`;c.fillText(sup,x+sw/2-tw/2-sw*.45,y-fs*.32);}c.restore();};
+  const labBox=t=>{c.save();c.font=`700 ${fs}px ${FONT}`;const tw=c.measureText(t).width;c.restore();return [tw+fs*.7,fs*1.45];};
   const tick=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*fs*.45,ny=dx/L*fs*.45;c.beginPath();c.moveTo(p[0]-nx,p[1]-ny);c.lineTo(p[0]+nx,p[1]+ny);c.stroke();};
   const dot=p=>{c.beginPath();c.arc(p[0],p[1],lw*1.6,0,Math.PI*2);c.fill();};
   if(a.mk==='dist'){if(P.length<2)return;const [p,q]=P;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();tick(p,q);tick(q,p);
-    const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;lab((p[0]+q[0])/2-dy/L*fs*1.25,(p[1]+q[1])/2+dx/L*fs*1.25,mFmt(cm(a.pts[0],a.pts[1]))+' '+u);return;}
+    const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,t=mFmt(cm(a.pts[0],a.pts[1]))+' '+u,[bw,bh]=labBox(t),off=boxExt(bw,bh,-dy/L,dx/L)+Math.max(fs*.55,lw*2);
+    lab((p[0]+q[0])/2-dy/L*off,(p[1]+q[1])/2+dx/L*off,t);return;}
   if(a.mk==='angle'){P.forEach(dot);if(P.length<2)return;c.beginPath();c.moveTo(P[0][0],P[0][1]);c.lineTo(P[1][0],P[1][1]);if(P[2])c.lineTo(P[2][0],P[2][1]);c.stroke();if(!P[2])return;
     const V=P[1],A=[(P[0][0]-V[0])*a.pg[0]/W,(P[0][1]-V[1])*a.pg[1]/H],B=[(P[2][0]-V[0])*a.pg[0]/W,(P[2][1]-V[1])*a.pg[1]/H];
     let deg=Math.abs(Math.atan2(A[0]*B[1]-A[1]*B[0],A[0]*B[0]+A[1]*B[1]))*180/Math.PI;
     const a1=Math.atan2(P[0][1]-V[1],P[0][0]-V[0]),a2=Math.atan2(P[2][1]-V[1],P[2][0]-V[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
     const R=Math.min(fs*2.4,Math.hypot(P[0][0]-V[0],P[0][1]-V[1])*.45,Math.hypot(P[2][0]-V[0],P[2][1]-V[1])*.45);c.beginPath();
     if(Math.abs(deg-90)<.5){const u1=[Math.cos(a1)*R*.6,Math.sin(a1)*R*.6],u2=[Math.cos(a2)*R*.6,Math.sin(a2)*R*.6];c.moveTo(V[0]+u1[0],V[1]+u1[1]);c.lineTo(V[0]+u1[0]+u2[0],V[1]+u1[1]+u2[1]);c.lineTo(V[0]+u2[0],V[1]+u2[1]);}
-    else c.arc(V[0],V[1],R,a1,a1+d,d<0);c.stroke();const am=a1+d/2;lab(V[0]+Math.cos(am)*(R+fs*1.6),V[1]+Math.sin(am)*(R+fs*1.6),ar(String(Math.round(deg*10)/10).replace('.','٫'))+'°');return;}
+    else c.arc(V[0],V[1],R,a1,a1+d,d<0);c.stroke();const am=a1+d/2,t=ar(String(Math.round(deg*10)/10).replace('.','٫'))+'°',[bw,bh]=labBox(t);
+    const rr=Math.max(R+boxExt(bw,bh,Math.cos(am),Math.sin(am))+fs*.25,angLabDist(a1,d,bw,bh,fs*.3));lab(V[0]+Math.cos(am)*rr,V[1]+Math.sin(am)*rr,t);return;}
   // perimeter / area
   const closed=a.closed||a.mk==='area';if(P.length<2){P.forEach(dot);return;}
   c.beginPath();c.moveTo(P[0][0],P[0][1]);for(const q of P.slice(1))c.lineTo(q[0],q[1]);if(closed)c.closePath();
   if(a.mk==='area'&&P.length>2){c.save();c.globalAlpha=.16;c.fill();c.restore();}c.stroke();P.forEach(dot);
   const segs=[];for(let i=1;i<a.pts.length;i++)segs.push([i-1,i]);if(closed&&a.pts.length>2)segs.push([a.pts.length-1,0]);
   let per=0;for(const [i,j] of segs){const L=cm(a.pts[i],a.pts[j]);per+=L;if(a.mk==='perim'&&!a.preview||a.mk==='perim'&&segs.length<8){const p=P[i],q=P[j],dx=q[0]-p[0],dy=q[1]-p[1],LL=Math.hypot(dx,dy)||1;
-      if(LL>fs*3){c.save();c.font=`600 ${fs*.78}px ${FONT}`;c.direction='rtl';c.textAlign='center';c.textBaseline='middle';const cx=(p[0]+q[0])/2+dy/LL*fs*.95,cy=(p[1]+q[1])/2-dx/LL*fs*.95;
-        c.fillStyle='rgba(255,255,255,.85)';const tw=c.measureText(mFmt(L)).width;c.fillRect(cx-tw/2-3,cy-fs*.5,tw+6,fs);c.fillStyle=a.color;c.fillText(mFmt(L),cx,cy);c.restore();}}}
+      if(LL>fs*3){c.save();c.font=`600 ${fs*.78}px ${FONT}`;c.direction='rtl';c.textAlign='center';c.textBaseline='middle';const tw=c.measureText(mFmt(L)).width;
+        let nx=dy/LL,ny=-dx/LL;const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;if(P.length>2){let gx=0,gy=0;P.forEach(z=>{gx+=z[0];gy+=z[1];});gx/=P.length;gy/=P.length;if((mx-gx)*nx+(my-gy)*ny<0){nx=-nx;ny=-ny;}}
+        const off=boxExt(tw+6,fs,nx,ny)+Math.max(fs*.3,lw*2),cx=mx+nx*off,cy=my+ny*off;
+        c.fillStyle='rgba(255,255,255,.85)';c.fillRect(cx-tw/2-3,cy-fs*.5,tw+6,fs);c.fillStyle=a.color;c.fillText(mFmt(L),cx,cy);c.restore();}}}
   let cx=0,cy=0;P.forEach(q=>{cx+=q[0];cy+=q[1];});cx/=P.length;cy/=P.length;
   if(a.mk==='area'&&a.pts.length>2){let s2=0;for(let i=0;i<a.pts.length;i++){const p=a.pts[i],q=a.pts[(i+1)%a.pts.length];s2+=(p[0]*a.pg[0])*(q[1]*a.pg[1])-(q[0]*a.pg[0])*(p[1]*a.pg[1]);}
     lab(cx,cy,'المساحة = '+mFmt(Math.abs(s2)/2*a.k*a.k)+' '+u,'٢');}
@@ -2313,7 +2325,11 @@ function polyDraw(c,a,W,H){const P=a.pts.map(([x,y])=>[x*W,y*H]),n=P.length;if(!
     P.forEach((V,i)=>{const t=a.labels[i];if(!t)return;let ux,uy;
       if(n>=3&&(a.closed||(i>0&&i<n-1))){const A=P[(i-1+n)%n],B=P[(i+1)%n],la=Math.hypot(V[0]-A[0],V[1]-A[1])||1,lb=Math.hypot(V[0]-B[0],V[1]-B[1])||1;ux=(V[0]-A[0])/la+(V[0]-B[0])/lb;uy=(V[1]-A[1])/la+(V[1]-B[1])/lb;
         if(Math.hypot(ux,uy)<.2){ux=V[0]-cx;uy=V[1]-cy;}}else if(n>=2){const O=P[i===0?1:n-2];ux=V[0]-O[0];uy=V[1]-O[1];}else{ux=0;uy=-1;}
-      const l=Math.hypot(ux,uy)||1;c.fillText(t,V[0]+ux/l*fs*.95,V[1]+uy/l*fs*.95);});c.restore();}}
+      const l=Math.hypot(ux,uy)||1;ux/=l;uy/=l;const tw=c.measureText(t).width;let r=boxExt(tw,fs,ux,uy)+fs*.3;
+      // the sides at this vertex: push the letter out until it is off both of them
+      const nb=[];if(n>=2){if(a.closed||i>0)nb.push(P[(i-1+n)%n]);if(a.closed||i<n-1)nb.push(P[(i+1)%n]);}
+      for(const Q of nb){const ex=Q[0]-V[0],ey=Q[1]-V[1],el=Math.hypot(ex,ey)||1,ex1=ex/el,ey1=ey/el,cs=ux*ex1+uy*ey1;if(cs<=0)continue;const sn=Math.sqrt(Math.max(.0025,1-cs*cs));r=Math.max(r,(boxExt(tw,fs,-ey1,ex1)+fs*.3)/sn);}
+      r=Math.min(r,fs*4);c.fillText(t,V[0]+ux*r,V[1]+uy*r);});c.restore();}}
 // every other polygon vertex on the page, to snap to and to move together (shared vertices stay joined)
 function vertsOf(p,skip){const out=[];for(const a of p.annots){if(a===skip||a.type!=='poly')continue;a.pts.forEach((q,i)=>out.push({a,i,q}));}return out;}
 function snapPt(p,pt,skip){const v=views.get(p.id);let best=null,bd=14;for(const o of vertsOf(p,skip)){const d=Math.hypot((o.q[0]-pt[0])*v.cssW,(o.q[1]-pt[1])*v.cssH);if(d<bd){bd=d;best=o;}}return best;}
@@ -4908,6 +4924,9 @@ async function getLocalOcrWorker(onProgress,lang){
   OCR_LOCAL.lang=lang;return OCR_LOCAL.worker;
 }
 const OCR_STOP={on:false};
+const OCR_PX=3400;
+// tidy what Tesseract returns: drop the invisible direction marks it adds around Latin runs, keep the text itself
+function ocrClean(t){return String(t).replace(/\r/g,'').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/[ \t]+$/gm,'').trim();}
 async function runLocalOcr(list,{enh,tab,lang}){
   let worker=null,ok=0,fail=0,cancelled=false;
   try{
@@ -4915,12 +4934,13 @@ async function runLocalOcr(list,{enh,tab,lang}){
     for(let n=0;n<list.length;n++){if(OCR_STOP.on){cancelled=true;break;}const pr=$('#ocProg');if(pr)pr.textContent='الصفحة '+ar(n+1)+' من '+ar(list.length);
       const i=list[n],p=S.pages[i];
       try{
-        const d=dims(p),k=Math.min(1.8,1500/Math.max(d.w,d.h));
+        // about 300 dpi for an A4 page and a lossless image: small digits and symbols survive (JPEG blur turned 2026 into 6)
+        const d=dims(p),k=Math.min(4,OCR_PX/Math.max(d.w,d.h));
         const c=await renderFull(p,i,S.pages.length,Math.max(1,Math.round(d.w*k)),Math.max(1,Math.round(d.h*k)),{annots:false});
         if(enh&&!p.filter)filterCanvas(c,'sharp');
-        const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('canvas-blob-failed')),'image/jpeg',.88));
+        const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('canvas-blob-failed')),'image/png'));c.width=c.height=0;
         const result=await worker.recognize(blob);
-        let text=(result&&result.data&&result.data.text||'').replace(/\r/g,'').trim();
+        let text=ocrClean(result&&result.data&&result.data.text||'');
         if(tab)text=text.replace(/[ \t]+\n/g,'\n');
         p.ocr=text||' ';ok++;if(ok%5===0)markDirty();   // long files are saved as they go
       }catch(e){console.warn('OCR page failed',i+1);fail++;}
