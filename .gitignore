@@ -10,3 +10,4 @@ ios/
 
 tessdata/
 tests/site/
+tests/__pycache__/

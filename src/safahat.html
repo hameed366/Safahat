@@ -1647,7 +1647,7 @@ function drawA(c,a,W,H){
     case 'table':{const x0=X(Math.min(pts[0][0],pts[1][0])),y0=Y(Math.min(pts[0][1],pts[1][1])),x1=X(Math.max(pts[0][0],pts[1][0])),y1=Y(Math.max(pts[0][1],pts[1][1])),w=x1-x0,h=y1-y0;if(w<2||h<2)break;
       const cf=tblFr(a,'c'),rf=tblFr(a,'r'),C=cf.length,R=rf.length,ltr=!!a.ltr,cx=[0],ry=[0],own=tblOwn(a),M=a.merge||[];
       for(const f of cf)cx.push(cx[cx.length-1]+f*w);for(const f of rf)ry.push(ry[ry.length-1]+f*h);
-      const colX=k=>ltr?x0+cx[k]:x1-cx[k],rect=(i,j,rs,cs)=>{const xa=colX(j),xb=colX(j+cs);return {x:Math.min(xa,xb),y:y0+ry[i],w:Math.abs(xb-xa),h:ry[i+rs]-ry[i]};};
+      const colX=k=>ltr?x0+cx[k]:x1-cx[k],rect=(i,j,rs,cs)=>{const xa=colX(j),xb=colX(j+cs);return {x:Math.min(xa,xb),y:y0+ry[i],w:Math.abs(xb-xa),h:ry[i+rs]-ry[i],rh1:ry[i+1]-ry[i]};};
       const cellsOf=[];for(let i=0;i<R;i++)for(let j=0;j<C;j++){const k=own[i][j];if(k>=0&&(M[k][0]!==i||M[k][1]!==j))continue;cellsOf.push([i,j,k>=0?M[k][2]:1,k>=0?M[k][3]:1]);}
       for(const [i,j,rs,cs] of cellsOf){const f=tblFmt(a,i,j),q=rect(i,j,rs,cs);
         if(f.bg){c.fillStyle=f.bg;c.fillRect(q.x,q.y,q.w,q.h);}else if(a.head&&i===0){c.save();c.globalAlpha=.13;c.fillStyle=a.color;c.fillRect(q.x,q.y,q.w,q.h);c.restore();}}
@@ -1657,10 +1657,10 @@ function drawA(c,a,W,H){
       c.stroke();
       const cells=a.cells||[];c.textBaseline='middle';
       for(const [i,j,rs,cs] of cellsOf){const v=cells[i]&&cells[i][j];if(!v)continue;const f=tblFmt(a,i,j),q=rect(i,j,rs,cs),wt=(f.b!=null?f.b:(a.head&&i===0))?700:500,fam=f.f?fontStack(f.f):FONT;
-        let fs=Math.max(3,Math.min(q.h*.52,W*.032)*(f.s||1));const pad=Math.min(q.w*.08,fs*.45),room=Math.max(4,q.w-pad*2);
-        c.font=`${wt} ${fs}px ${fam}`;c.direction=/[؀-ۿ]/.test(v)?'rtl':'ltr';const tw=c.measureText(v).width;if(tw>room){fs=Math.max(3,fs*room/tw);c.font=`${wt} ${fs}px ${fam}`;}
-        const al=f.al||'c';c.textAlign=al==='r'?'right':al==='l'?'left':'center';c.fillStyle=f.c||a.tc||'#111111';
-        c.fillText(v,al==='r'?q.x+q.w-pad:al==='l'?q.x+pad:q.x+q.w/2,q.y+q.h/2);}
+        let fs=Math.max(3,Math.min(q.rh1*.52,W*.032)*(f.s||1));c.direction=/[؀-ۿ]/.test(v)?'rtl':'ltr';
+        const lay=tblWrap(c,v,fs,wt,fam,q.w,q.h),al=f.al||'c';fs=lay.fs;c.font=`${wt} ${fs}px ${fam}`;c.textAlign=al==='r'?'right':al==='l'?'left':'center';c.fillStyle=f.c||a.tc||'#111111';
+        const tx=al==='r'?q.x+q.w-lay.pad:al==='l'?q.x+lay.pad:q.x+q.w/2,lh=fs*TBL_LH,top=q.y+q.h/2-(lay.lines.length-1)*lh/2;
+        lay.lines.forEach((ln,k)=>c.fillText(ln,tx,top+k*lh));}
       c.direction='inherit';c.textAlign='left';break;}
     case 'sector':{const cx=X(pts[0][0]),cy=Y(pts[0][1]),ex=X(pts[1][0]),ey=Y(pts[1][1]),R=Math.hypot(ex-cx,ey-cy);if(R<1)break;
       const ang=a.ang==null?90:a.ang,th=Math.atan2(ey-cy,ex-cx),dir=a.cw?1:-1,th2=th+dir*Math.min(360,ang)*Math.PI/180,lw=Math.max(1,a.w*W);
@@ -3273,6 +3273,15 @@ function tblOwn(a){const R=Math.max(1,Math.min(30,a.rows|0||3)),C=Math.max(1,Mat
 function tblClip(a){const R=a.rows,C=a.cols;if(a.merge){a.merge=a.merge.filter(m=>m[0]<R&&m[1]<C).map(m=>[m[0],m[1],Math.min(m[2],R-m[0]),Math.min(m[3],C-m[1])]).filter(m=>m[2]>1||m[3]>1);if(!a.merge.length)delete a.merge;}
   if(a.fmt){for(const k of Object.keys(a.fmt)){const [i,j]=k.split(',').map(Number);if(i>=R||j>=C||!Object.keys(a.fmt[k]).length)delete a.fmt[k];}if(!Object.keys(a.fmt).length)delete a.fmt;}}
 // a cell's look: the whole table's settings, then the cell's own
+// lay out a cell's text: break at spaces (and typed line breaks) to fit the width, then shrink only if the lines are still too wide or too tall
+const TBL_LH=1.55;// Arabic glyphs need a tall line
+function tblWrap(c,v,fs0,wt,fam,w,h){let fs=fs0;
+  for(let it=0;it<24;it++){c.font=`${wt} ${fs}px ${fam}`;const pad=Math.min(w*.08,fs*.45),room=Math.max(4,w-pad*2),lines=[];
+    for(const para of String(v).split('\n')){const words=para.split(/\s+/).filter(Boolean);let cur='';if(!words.length){lines.push('');continue;}
+      for(const wd of words){const t=cur?cur+' '+wd:wd;if(!cur||c.measureText(t).width<=room)cur=t;else{lines.push(cur);cur=wd;}}lines.push(cur);}
+    const widest=Math.max(...lines.map(l=>c.measureText(l).width)),tall=lines.length*fs*TBL_LH;
+    if((widest<=room&&tall<=h*.9)||fs<=3)return {fs,lines,pad};fs=Math.max(3,fs*(widest>room?Math.min(.92,room/widest):.9));}
+  c.font=`${wt} ${fs}px ${fam}`;return {fs,lines:[String(v).replace(/\n/g,' ')],pad:Math.min(w*.08,fs*.45)};}
 function tblFmt(a,i,j){return Object.assign({},a.df||{},(a.fmt||{})[i+','+j]||{});}
 function tblBox(a){return {x0:Math.min(a.pts[0][0],a.pts[1][0]),y0:Math.min(a.pts[0][1],a.pts[1][1]),x1:Math.max(a.pts[0][0],a.pts[1][0]),y1:Math.max(a.pts[0][1],a.pts[1][1])};}
 // the inner lines a finger or pen can drag: between columns (k:'c') and between rows (k:'r'), i = the line after column or row i-1
@@ -3358,6 +3367,8 @@ function tableSheet(id,a,fresh){const p=byId(id);if(!p||!a)return;if(!fresh)push
     const tc=$('#tbTc');tc.onchange=()=>apply(c=>{c.c=tc.value;});const tf=$('#tbTf');tf.onchange=()=>apply(c=>{c.bg=tf.value;});};
   // each cell grows to show all its text
   const fit=t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,parseFloat(t.style.minHeight)||0)+'px';};
+  const evenRows=()=>{const g=$('#tbG');if(!g)return;const rows={};g.querySelectorAll('textarea').forEach(t=>{if(/span (?!1\b)\d+;grid-column/.test(t.getAttribute('style')||''))return;const r=t.dataset.ij.split(',')[0];(rows[r]=rows[r]||[]).push(t);});
+    for(const ts of Object.values(rows)){const hmax=Math.max(...ts.map(t=>parseFloat(t.style.height)||t.offsetHeight));ts.forEach(t=>{if((parseFloat(t.style.height)||0)<hmax)t.style.height=hmax+'px';});}};
   const grid=()=>{const g=$('#tbG');if(!g)return;const R=a.rows,C=a.cols,own=tblOwn(a),M=a.merge||[];
     // the cells look like the table on the page: same proportions, text at the same size relative to the table
     const bx=tblBox(a),tw=Math.max(.01,bx.x1-bx.x0),th=(bx.y1-bx.y0)/pageRatio(p),rfr=tblFr(a,'r'),gw=Math.max(240,(g.clientWidth||sheet.clientWidth-40||480)-(C-1)*5),u=gw/tw;g.style.gridTemplateColumns=tblFr(a,'c').map(f=>`minmax(0,${(f*C).toFixed(3)}fr)`).join(' ');g.classList.toggle('dense',C>5);g.dir=a.ltr?'ltr':'rtl';
@@ -3371,14 +3382,14 @@ function tableSheet(id,a,fresh){const p=byId(id);if(!p||!a)return;if(!fresh)push
       if(t.dataset.ij===drag.last)return;drag.last=t.dataset.ij;drag.moved=true;const [ti,tj]=t.dataset.ij.split(',').map(Number);
       picks=new Set([...drag.base,...rectKeys(drag.i,drag.j,ti,tj)]);mark();};
     g.onpointerup=g.onpointercancel=e=>{if(!drag)return;const d=drag;drag=null;const k=d.i+','+d.j;
-      if(!d.moved){if(picks.has(k))picks.delete(k);else picks.add(k);mark();}fromPicks();fbar();};requestAnimationFrame(()=>g.querySelectorAll('textarea').forEach(fit));$('#tbR').textContent=ar(R);$('#tbC').textContent=ar(C);
+      if(!d.moved){if(picks.has(k))picks.delete(k);else picks.add(k);mark();}fromPicks();fbar();};requestAnimationFrame(()=>{g.querySelectorAll('textarea').forEach(fit);evenRows();});$('#tbR').textContent=ar(R);$('#tbC').textContent=ar(C);
     sheet.querySelectorAll('#tbH button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===!!a.head));
     sheet.querySelectorAll('#tbD button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='ltr')===!!a.ltr));
     g.querySelectorAll('textarea').forEach(inp=>{const [i,j]=inp.dataset.ij.split(',').map(Number);
-      inp.oninput=()=>{(a.cells[i]=a.cells[i]||[])[j]=inp.value;fit(inp);redraw();};
+      inp.oninput=()=>{(a.cells[i]=a.cells[i]||[])[j]=inp.value;g.querySelectorAll('textarea').forEach(t=>{if(t.dataset.ij.split(',')[0]==String(i))fit(t);});evenRows();redraw();};
       inp.onfocus=()=>{if(multi)return;if(sel.r0===i&&sel.c0===j&&sel.r1===sel.r0&&sel.c1===sel.c0&&!isAll())return;setSel(i,j,i,j);g.querySelectorAll('textarea').forEach(x=>x.classList.toggle('sel',x===inp));fbar();};
       inp.onpointerdown=e=>{if(!multi)return;e.preventDefault();drag={i,j,base:new Set(picks),moved:false,last:i+','+j};};
-      inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const all=[...g.querySelectorAll('textarea')],k=all.indexOf(inp);if(all[k+1])all[k+1].focus();}};});};
+      inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const all=[...g.querySelectorAll('textarea')],k=all.indexOf(inp);if(all[k+1])all[k+1].focus();}};});};
   sheet.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.tk.split(':'),dv=+d;
     if(k==='rows'){const R=a.rows,n=Math.max(1,Math.min(30,R+dv));if(n===R)return;
       // each row keeps its height: the table grows or shrinks downward, staying on the page
