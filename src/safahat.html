@@ -6768,8 +6768,13 @@ function mParse(src){
   return row(undefined);
 }
 function mSym(v,rtl){if(rtl){v=v.replace(/[0-9]/g,d=>AR[d]).replace(/\./g,'٫').replace(/,/g,'،');if(MMIRROR[v])v=MMIRROR[v];}return v;}
+// while an equation is being written, an empty slot (a fraction's numerator, a root, a power…) shows a dashed box to fill;
+// the box is only in the editor's preview, never on the page or in the saved file
+let M_PH=false;
 function mLayout(n,fs,x,rtl){
-  const none={w:0,a:fs*.5,d:0,draw(){}};if(!n)return none;
+  const none={w:0,a:fs*.5,d:0,draw(){}};
+  if(M_PH&&(!n||n.t==='row'&&!n.c.length)){const w=fs*.62,h=fs*.78;return {w:w+fs*.1,a:h*.85,d:h*.15,draw(X,Y){x.save();x.globalAlpha=.55;x.setLineDash([fs*.09,fs*.07]);x.lineWidth=Math.max(1,fs*.045);x.strokeStyle=x.fillStyle;x.strokeRect(X+fs*.05,Y-h*.85,w,h);x.restore();}};}
+  if(!n)return none;
   switch(n.t){
     case 'row':{const bs=n.c.map(k=>mLayout(k,fs,x,rtl));let w=0,a=fs*.5,d=0;for(const b of bs){w+=b.w;a=Math.max(a,b.a);d=Math.max(d,b.d);}
       return {w,a,d,draw(X,Y){let cx=rtl?X+w:X;for(const b of bs){if(rtl){cx-=b.w;b.draw(cx,Y);}else{b.draw(cx,Y);cx+=b.w;}}}};}
@@ -6820,7 +6825,7 @@ function mLayout(n,fs,x,rtl){
   }
   return none;
 }
-function mathLayout(tex,fs,ctx,rtl){return mLayout(mParse(tex),fs,ctx,rtl);}
+function mathLayout(tex,fs,ctx,rtl,ph){if(!ph)return mLayout(mParse(tex),fs,ctx,rtl);M_PH=true;try{return mLayout(mParse(tex),fs,ctx,rtl);}finally{M_PH=false;}}
 const VMAP={x:'س',y:'ص',z:'ع',n:'ن',m:'م',k:'ك',l:'ل',a:'أ',b:'ب',c:'ج'};
 function convertDir(tex,toRtl){const inv=Object.fromEntries(Object.entries(VMAP).map(([a,b])=>[b,a]));
   return String(tex||'').replace(/\\[a-zA-Z]+|[0-9٠-٩]|[a-zA-Z]|[\u0600-\u06FF]/g,t=>{if(t[0]==='\\')return t;
@@ -7243,13 +7248,13 @@ function mathFit(p,box,tex,rtl,color){
 }
 function fitAnnot(p,type,v,rtl,box,color){return type==='math'?mathFit(p,box,v,rtl,color):textFit(p,box,v,color);}
 function textAnnotFor(p,items,text){const b=unionBox(items,pageRatio(p));return textFit(p,b,text,(items.find(a=>a.color)||{}).color||'#111111');}
-function drawResult(cv,type,v,rtl){
+function drawResult(cv,type,v,rtl,ph){ph=!!ph&&type==='math'&&!!String(v||'').trim();
   const fs=30,mx=cv.getContext('2d');let W,H,L=null,lines=null;
-  if(type==='math'){L=mathLayout(v||'',fs,mx,rtl);W=L.w+24;H=L.a+L.d+20;}
+  if(type==='math'){L=mathLayout(v||'',fs,mx,rtl,ph);W=L.w+24;H=L.a+L.d+20;}
   else{lines=String(v||'').split('\n');mx.font=`500 ${fs*.8}px ${FONT}`;W=Math.max(...lines.map(l=>mx.measureText(l).width))+24;H=lines.length*fs*1.2+16;}
   W=Math.max(80,Math.min(1200,W));H=Math.max(44,H);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
   const c=cv.getContext('2d');c.scale(DPR,DPR);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#111';c.strokeStyle='#111';
-  if(type==='math'){const L2=mathLayout(v||'',fs,c,rtl);L2.draw((W-L2.w)/2,10+L2.a);}
+  if(type==='math'){const L2=mathLayout(v||'',fs,c,rtl,ph);L2.draw((W-L2.w)/2,10+L2.a);}
   else{c.font=`500 ${fs*.8}px ${FONT}`;c.direction='rtl';c.textAlign='right';c.textBaseline='top';lines.forEach((l,i)=>c.fillText(l,W-12,8+i*fs*1.2));}
 }
 // one sheet for every conversion: selected ink, a region of the page, or editing a converted result
@@ -7348,7 +7353,7 @@ function openConvert(o){
   const T=$('#cvT');let srcDone=false;const aiOn=$('#cvAiOn');if(aiOn)aiOn.onclick=()=>{closeSheet();setTab('ai');};
   const showSrc=async c=>{const cv=$('#cvSrc');if(!cv||!c)return;const k=Math.min(1,130/c.height,460/c.width);cv.width=c.width;cv.height=c.height;cv.style.width=Math.round(c.width*k)+'px';cv.style.height=Math.round(c.height*k)+'px';cv.getContext('2d').drawImage(c,0,0);srcDone=true;};
   if(o.src)showSrc(o.src);
-  const drawOut=()=>{const cv=$('#cvOut');if(cv)drawResult(cv,st.type,st.val[st.type],st.rtl);
+  const drawOut=()=>{const cv=$('#cvOut');if(cv)drawResult(cv,st.type,st.val[st.type],st.rtl,true);
     const row=$('#cvCalcRow');if(!row)return;const r=st.type==='math'?MSOLVE.compute(st.val.math||'',st.rtl):null;row.hidden=!r;
     if(r){const tex=r.mode==='line'?r.tex:r.mode==='check'?(r.ok?'\\text{✓}':'\\text{✗} ('+r.correct+')'):r.tex.replace(/^\s*=\s*/,'');drawResult($('#cvRes'),'math',tex,st.rtl);}};
   const sync=()=>{if(!$('#cvT'))return;

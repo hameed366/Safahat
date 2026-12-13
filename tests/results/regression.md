@@ -1,6 +1,6 @@
-# Regression results (2026-12-13 03:42 UTC)
+# Regression results (2026-12-13 03:47 UTC)
 
-PASS: 32 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
+PASS: 35 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 
 | # | Group | Check | Status | Detail |
 |---|---|---|---|---|
@@ -34,5 +34,8 @@ PASS: 32 · FAIL: 0 · UNTESTED: 0 · BLOCKED: 0
 | 28 | security | saved PDF does not contain the GitHub token or the API key | PASS | [False, False] |
 | 29 | ocr | offline OCR reads digits and math symbols (numbers, %, /, =, -, decimals) | PASS | digits+symbols match 1.000; direction marks left: False |
 | 30 | geometry | angle-measure labels sit inside the angle and never touch either arm (10°–170°, any turn) | PASS | 270 cases, 0 touching  |
-| 31 | core | no JavaScript errors on the main page | PASS |  |
-| 32 | core | no outside requests (offline) | PASS |  |
+| 31 | equation | every symbol-palette button gives an equation that lays out (both directions), none lost | PASS | 368 buttons; failing: 0 [] |
+| 32 | equation | empty slots show a box in the preview only, never on the page | PASS | ink with box 375, without 302; empty root on the page 53.9 px wide (filled 73.2) |
+| 33 | equation | Arabic equation: negative number written ٣− (minus on the right), exponent left of the base | PASS | ink height left half 27, right half 4 (digit left, minus right) |
+| 34 | core | no JavaScript errors on the main page | PASS |  |
+| 35 | core | no outside requests (offline) | PASS |  |

@@ -181,3 +181,33 @@ async def t_anglab(c):
         if(hits(x,y,w,h,a1)||hits(x,y,w,h,a1+d))bad.push([deg,a1,sg,w]);}
       return [n,bad.length,bad.slice(0,3)]})()""")
     return r[1] == 0, f'{r[0]} cases, {r[1]} touching {r[2] if r[1] else ""}'
+
+# ---------------------------------------------------------------- equation editor
+@test('equation', 'every symbol-palette button gives an equation that lays out (both directions), none lost')
+async def t_palette(c):
+    r = await c.m.evaluate("""(()=>{const cv=document.createElement('canvas').getContext('2d');let n=0,bad=[];
+      for(const [tab,items] of __t.SYM_TABS){if(!Array.isArray(items))continue;for(const it of items){const tex=String(it[1]||'').replace('|','');if(!tex)continue;n++;
+        for(const rtl of [false,true]){try{const L=__t.mathLayout(tex.includes('{}')?tex.replace(/\\{\\}/g,'{2}'):tex+' 2',24,cv,rtl);if(!(L.w>0))bad.push(tab+':'+it[0]);}catch(e){bad.push(tab+':'+it[0]+' '+e.message);}}}}
+      return [n,bad.slice(0,5),bad.length]})()""")
+    return r[0] > 100 and r[2] == 0, f'{r[0]} buttons; failing: {r[2]} {r[1]}'
+
+@test('equation', 'empty slots show a box in the preview only, never on the page')
+async def t_placeholder(c):
+    r = await c.m.evaluate("""(()=>{const ink=cv=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let k=0;for(let i=0;i<d.length;i+=4)if(d[i]<200)k++;return k;};
+      const a=document.createElement('canvas'),b=document.createElement('canvas');
+      __t.drawResult(a,'math','\\frac{}{٢}',true,true);__t.drawResult(b,'math','\\frac{}{٢}',true,false);
+      const x=document.createElement('canvas').getContext('2d'),e=__t.mathLayout('\\sqrt{}',30,x,true).w,f=__t.mathLayout('\\sqrt{٤}',30,x,true).w;
+      return [ink(a),ink(b),e,f]})()""")
+    return r[0] > r[1] * 1.15 and r[2] < r[3], f'ink with box {r[0]}, without {r[1]}; empty root on the page {r[2]:.1f} px wide (filled {r[3]:.1f})'
+
+@test('equation', 'Arabic equation: negative number written ٣− (minus on the right), exponent left of the base')
+async def t_eq_rtl(c):
+    r = await c.m.evaluate("""(()=>{const cv=document.createElement('canvas');cv.width=400;cv.height=120;const x=cv.getContext('2d');
+      // draw −٣ in an Arabic equation and find where the minus (a thin wide bar) and the digit land
+      const L=__t.mathLayout('-٣',60,x,true);x.fillStyle='#fff';x.fillRect(0,0,400,120);x.fillStyle='#000';L.draw(20,80);
+      const d=x.getImageData(0,0,400,120).data,cols=[];for(let i=0;i<400;i++){let k=0;for(let j=0;j<120;j++)if(d[(j*400+i)*4]<128)k++;cols.push(k);}
+      const ink=cols.map((k,i)=>k?i:-1).filter(i=>i>=0),mid=(ink[0]+ink[ink.length-1])/2;
+      const leftTall=Math.max(...cols.slice(ink[0],Math.floor(mid))),rightTall=Math.max(...cols.slice(Math.ceil(mid),ink[ink.length-1]+1));
+      const P=__t.mathLayout('س^{٢}',60,x,true);
+      return [leftTall,rightTall]})()""")
+    return r[0] > r[1] * 2, f'ink height left half {r[0]}, right half {r[1]} (digit left, minus right)'

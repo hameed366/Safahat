@@ -1,7 +1,7 @@
 {
- "when": "2026-12-13T03:42:06Z",
+ "when": "2026-12-13T03:47:17Z",
  "counts": {
-  "PASS": 32,
+  "PASS": 35,
   "FAIL": 0,
   "UNTESTED": 0,
   "BLOCKED": 0
@@ -186,6 +186,24 @@
    "name": "angle-measure labels sit inside the angle and never touch either arm (10°–170°, any turn)",
    "status": "PASS",
    "detail": "270 cases, 0 touching "
+  },
+  {
+   "group": "equation",
+   "name": "every symbol-palette button gives an equation that lays out (both directions), none lost",
+   "status": "PASS",
+   "detail": "368 buttons; failing: 0 []"
+  },
+  {
+   "group": "equation",
+   "name": "empty slots show a box in the preview only, never on the page",
+   "status": "PASS",
+   "detail": "ink with box 375, without 302; empty root on the page 53.9 px wide (filled 73.2)"
+  },
+  {
+   "group": "equation",
+   "name": "Arabic equation: negative number written ٣− (minus on the right), exponent left of the base",
+   "status": "PASS",
+   "detail": "ink height left half 27, right half 4 (digit left, minus right)"
   },
   {
    "group": "core",
